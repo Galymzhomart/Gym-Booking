@@ -10,6 +10,8 @@ const { twofaRoutes, PENDING_TTL_MS } = require("./twofa_routes");
 const { passwordRoutes } = require("./password_routes");
 const { resetMessages } = require("./reset_messages");
 const { createMailer } = require("./mailer");
+const { claimRoutes } = require("./claim_routes");
+const { claimMessages } = require("./claim_messages");
 
 const app = express();
 const isProduction = process.env.NODE_ENV === "production";
@@ -93,9 +95,11 @@ function message(req, key) {
   return serverMessages[req.lang]?.[key]
     || twofaMessages[req.lang]?.[key]
     || resetMessages[req.lang]?.[key]
+    || claimMessages[req.lang]?.[key]
     || serverMessages.ru[key]
     || twofaMessages.ru[key]
     || resetMessages.ru[key]
+    || claimMessages.ru[key]
     || key;
 }
 
@@ -183,7 +187,8 @@ app.post("/api/logout", (req, res) => {
 
 app.use("/api", twofaRoutes(pool, isProduction, message));
 
-app.use("/api", passwordRoutes(pool, message, createMailer()));
+const mailer = createMailer();
+app.use("/api", passwordRoutes(pool, message, mailer));
 
 app.get("/api/me", (req, res) => {
   const p = req.session.pending2fa;
@@ -205,7 +210,7 @@ app.get("/api/sessions", requireAuth, async (req, res) => {
                         FROM public.bookings b
                         JOIN public.sessions bs ON bs.session_id = b.session_id
                         WHERE b.member_id = $2
-                              AND b.status <> 'Cancelled'
+                              AND b.status NOT IN ('Cancelled', 'Trainer-absent')
                               AND bs.start_time < so.end_time
                               AND bs.end_time > so.start_time
                   ) THEN 'unavailable'
@@ -265,11 +270,17 @@ app.get("/api/bookings", requireAuth, async (req, res) => {
     const result = await pool.query(`
       SELECT b.booking_id, b.member_id, m.full_name AS member_name,
              b.session_id, t.full_name AS trainer, s.start_time, s.end_time,
-             public.tr('location', s.location, $1) AS location, b.status, b.created_at
+             public.tr('location', s.location, $1) AS location, b.status, b.created_at,
+             (s.start_time <= now()) AS started,
+             c.claim_id, c.status AS claim_status, c.replacement_booking_id,
+             (b.status = 'Confirmed' AND s.start_time <= now()
+              AND now() <= s.end_time + interval '24 hours' AND c.claim_id IS NULL) AS can_report_absence,
+             (c.status = 'Confirmed' AND c.replacement_booking_id IS NULL) AS can_choose_replacement
       FROM bookings b
       JOIN members m USING (member_id)
       JOIN sessions s USING (session_id)
       JOIN trainers t USING (trainer_id)
+      LEFT JOIN trainer_absence_claims c ON c.booking_id = b.booking_id
       ${where}
       ORDER BY s.start_time DESC, b.created_at DESC
     `, params);
@@ -314,15 +325,24 @@ app.post("/api/bookings/:id/attendance", requireRole("Reception"), async (req, r
     return res.status(400).json({ error: message(req, "invalidStatus") });
   }
   try {
+    // A pending "trainer did not come" request must be reviewed first, otherwise the client could be marked No-show unfairly.
     const result = await pool.query(`
-      UPDATE bookings SET status = $1
-      WHERE booking_id = $2 AND status = 'Confirmed'
-      RETURNING booking_id, status
+      UPDATE bookings b SET status = $1
+      WHERE b.booking_id = $2 AND b.status = 'Confirmed'
+        AND NOT EXISTS (SELECT 1 FROM trainer_absence_claims c WHERE c.booking_id = b.booking_id AND c.status = 'Pending')
+      RETURNING b.booking_id, b.status
     `, [status, bookingId]);
-    if (!result.rowCount) return res.status(404).json({ error: message(req, "notFound") });
+    if (!result.rowCount) {
+      const pending = await pool.query(
+        "SELECT 1 FROM trainer_absence_claims WHERE booking_id = $1 AND status = 'Pending'", [bookingId]);
+      if (pending.rowCount) return res.status(409).json({ error: message(req, "claimPendingBlocksAttendance"), code: "CLAIM_PENDING" });
+      return res.status(404).json({ error: message(req, "notFound") });
+    }
     res.json({ booking: result.rows[0], message: message(req, "attendanceUpdated") });
   } catch (err) { handleDbError(res, err); }
 });
+
+app.use("/api", claimRoutes(pool, { message, requireRole, handleDbError }));
 
 app.get("/api/health", async (_req, res) => {
   try {
@@ -339,7 +359,15 @@ app.use((err, req, res, _next) => {
 });
 
 const port = Number(process.env.PORT || 3000);
-const server = app.listen(port, () => console.log(`Gym Booking System is running on http://localhost:${port}`));
+const server = app.listen(port, () => {
+  console.log(`Gym Booking System is running on http://localhost:${port}`);
+  console.log(`Password recovery links start with ${process.env.APP_BASE_URL || "http://localhost:3000"} (mail mode: ${mailer.mode})`);
+  mailer.verify().then(r => {
+    if (r.mode !== "smtp") return;
+    if (r.ok) console.log("SMTP login OK: reset e-mails will be sent for real.");
+    else console.error(`SMTP login FAILED: ${r.error}. Check SMTP_* in .env (Gmail needs an app password).`);
+  });
+});
 async function shutdown() {
   server.close();
   await pool.end();
