@@ -14,7 +14,12 @@ const translations = {
     book:"Жазылу →", booked:"Орын бос емес", bookedReason:"Бұл жаттығуда бос орын жоқ — басқа қатысушы брондап қойған.", free:"Бос", trainer:"Жаттықтырушы", booking:"Жазылу",
     bookingSuccess:"Жазылу сәтті сақталды.", bookingNumber:"Жазылу нөмірі", cancel:"Бас тарту", cancelConfirm:"Жазылудан бас тартасыз ба? Жазба тарихта қалады.",
     cancelled:"Жазылу тоқтатылды. Тарих сақталды.", attended:"Қатысты", noShow:"Келмеді", markAttended:"Қатысты", markNoShow:"Келмеді", attendanceUpdated:"Қатысу күйі жаңартылды.",
-    statusConfirmed:"Расталды", statusCancelled:"Бас тартылды", statusAttended:"Қатысты", statusNoShow:"Келмеді", bookingLabel:"Жазылу", logoutFailed:"Сеансты аяқтау мүмкін болмады."
+    statusConfirmed:"Расталды", statusCancelled:"Бас тартылды", statusAttended:"Қатысты", statusNoShow:"Келмеді", bookingLabel:"Жазылу", logoutFailed:"Сеансты аяқтау мүмкін болмады.",
+    trainerNoShowBtn:"Жаттықтырушы келмеді", trainerNoShowConfirm:"Жаттықтырушы жаттығуға келмегенін хабарлайсыз ба?", claimStatusPending:"Өтініш жіберілді", statusTrainerAbsent:"Жаттықтырушы келмеді", claimRejectedChip:"Өтініш қабылданбады",
+    chooseReplacement:"Ауыстыру жаттығуын таңдау", replacementMode:"Жазылу {id} үшін ауыстыру таңдалуда. Бос жаттығуды таңдаңыз.", replacementCancelMode:"Таңдауды болдырмау", bookReplacement:"Ауыстыру ретінде таңдау →", replacementDone:"Ауыстыру: жазылу {id}", replacementConfirm:"Бұл жаттығуды ауыстыру ретінде брондайсыз ба?",
+    claimsTab:"Өтініштер", claimsHeading:"Жаттықтырушының келмегені туралы өтініштер", claimsHint:"Келмегенін растаңыз — клиентке бір ауыстыру беріледі.", claimConfirmBtn:"Келмегенін растау", claimRejectBtn:"Қабылдамау", claimsEmpty:"Өтініштер әзірге жоқ.", loadingClaims:"Өтініштер жүктелуде…",
+    claimAwaiting:"Шешім күтуде", claimStatusConfirmed:"Келмегені расталды", claimStatusRejected:"Қабылданбады", claimReplacementUsed:"Ауыстыру таңдалды", claimReplacementWaiting:"Ауыстыру таңдалмаған", claimConfirmAsk:"Жаттықтырушының келмегенін растайсыз ба?", claimRejectAsk:"Өтінішті қабылдамайсыз ба?", claimClient:"Клиент", claimSubmitted:"Жіберілді", claimPendingNote:"Өтінішті қарағанға дейін қатысуды белгілеуге болмайды.",
+    goToLogin:"Кіру бетіне өту", requestNewLink:"Жаңа сілтеме сұрау", resetChecking:"Сілтеме тексерілуде…", trainingSpace:"СЕНІҢ ЖАТТЫҒУ КЕҢІСТІГІҢ", twofaExpired:"Код енгізу уақыты аяқталды. Қайта кіріңіз.", twofaFormat:"Код 6 цифрдан тұрады.", twofaLocked:"Әрекет тым көп. 5 минуттан кейін қайта кіріңіз.", twofaNotEnrolled:"Бұл аккаунтта екі факторлы қорғау қосылмаған.", twofaInvalid:"Код қате. Қайта енгізіңіз.", resetEmailFormat:"Дұрыс email енгізіңіз.", resetRateLimited:"Сұрау тым көп. Кейінірек қайталап көріңіз.", resetInvalid:"Сілтеме жарамсыз. Жаңа сілтеме сұраңыз.", resetExpired:"Сілтеменің мерзімі аяқталды. Жаңа сілтеме сұраңыз.", resetUsed:"Бұл сілтеме бұрын қолданылған. Қажет болса, жаңа сілтеме сұраңыз.", passwordWeak:"Құпиясөз кемінде 8 таңбадан тұруы, әріп пен цифр қамтуы керек.", passwordSame:"Жаңа құпиясөз ескісінен өзгеше болуы керек.", claimNotFound:"Жазылу табылмады немесе ол сізге тиесілі емес.", claimNotConfirmed:"Бұл жазылуға өтініш беруге болмайды: күйі өзгерген.", claimNotStarted:"Жаттығу әлі басталған жоқ.", claimExpired:"Өтініш беру мерзімі өтті (жаттығу аяқталғаннан кейін 24 сағат).", claimExists:"Бұл жазылу бойынша өтініш бұрыннан жіберілген.", claimAlreadyReviewed:"Бұл өтініш бұрын қаралған.", claimBookingChanged:"Жазылу күйі өзгерген, өтінішті растау мүмкін емес.", claimBadDecision:"Белгісіз шешім.", claimPendingBlocksAttendance:"Бұл жазылу бойынша тренердің келмегені туралы өтініш бар. Алдымен оны қараңыз.", replacementNotConfirmed:"Ауыстыру үшін өтініш расталуы керек.", replacementUsed:"Бұл өтініш бойынша ауыстыру құқығы пайдаланылған."
   },
   ru: {
     language:"Язык", logout:"Выйти", heroEyebrow:"PERSONAL TRAINING · BOOKING", heroTitle:"Твоя тренировка.<br><span>Твоё время.</span>",
@@ -30,7 +35,12 @@ const translations = {
     book:"Забронировать →", booked:"Место занято", bookedReason:"Свободных мест нет — другой участник уже забронировал это занятие.", free:"Свободно", trainer:"Тренер", booking:"Бронь",
     bookingSuccess:"Бронирование успешно сохранено.", bookingNumber:"Номер брони", cancel:"Отменить", cancelConfirm:"Отменить бронирование? Запись останется в истории.",
     cancelled:"Бронирование отменено. История сохранена.", attended:"Посетил", noShow:"Не пришёл", markAttended:"Посетил", markNoShow:"Не пришёл", attendanceUpdated:"Посещаемость обновлена.",
-    statusConfirmed:"Подтверждено", statusCancelled:"Отменено", statusAttended:"Посетил", statusNoShow:"Не пришёл", bookingLabel:"Бронь", logoutFailed:"Не удалось завершить сеанс."
+    statusConfirmed:"Подтверждено", statusCancelled:"Отменено", statusAttended:"Посетил", statusNoShow:"Не пришёл", bookingLabel:"Бронь", logoutFailed:"Не удалось завершить сеанс.",
+    trainerNoShowBtn:"Тренер не пришёл", trainerNoShowConfirm:"Сообщить, что тренер не пришёл на занятие?", claimStatusPending:"Обращение отправлено", statusTrainerAbsent:"Неявка тренера", claimRejectedChip:"Обращение отклонено",
+    chooseReplacement:"Выбрать тренировку на замену", replacementMode:"Выбор замены для брони {id}. Выберите свободное занятие.", replacementCancelMode:"Отменить выбор замены", bookReplacement:"Выбрать на замену →", replacementDone:"Замена: бронь {id}", replacementConfirm:"Забронировать это занятие как замену?",
+    claimsTab:"Обращения", claimsHeading:"Обращения о неявке тренера", claimsHint:"Подтвердите неявку, и клиент получит одну замену.", claimConfirmBtn:"Подтвердить неявку", claimRejectBtn:"Отклонить", claimsEmpty:"Обращений пока нет.", loadingClaims:"Загружаем обращения…",
+    claimAwaiting:"Ожидает решения", claimStatusConfirmed:"Неявка подтверждена", claimStatusRejected:"Отклонено", claimReplacementUsed:"Замена выбрана", claimReplacementWaiting:"Замена не выбрана", claimConfirmAsk:"Подтвердить неявку тренера?", claimRejectAsk:"Отклонить обращение?", claimClient:"Клиент", claimSubmitted:"Подано", claimPendingNote:"Пока обращение не рассмотрено, посещаемость отметить нельзя.",
+    goToLogin:"Перейти ко входу", requestNewLink:"Запросить новую ссылку", resetChecking:"Проверяем ссылку…", trainingSpace:"ТВОЁ ПРОСТРАНСТВО ТРЕНИРОВОК", twofaExpired:"Время ввода кода истекло. Войдите заново.", twofaFormat:"Код состоит из 6 цифр.", twofaLocked:"Слишком много попыток. Подождите 5 минут и войдите заново.", twofaNotEnrolled:"Для этого аккаунта не подключена двухфакторная защита.", twofaInvalid:"Неверный код. Попробуйте ещё раз.", resetEmailFormat:"Введите корректный email.", resetRateLimited:"Слишком много запросов. Попробуйте позже.", resetInvalid:"Ссылка недействительна. Запросите новую.", resetExpired:"Срок действия ссылки истёк. Запросите новую.", resetUsed:"Эта ссылка уже использована. При необходимости запросите новую.", passwordWeak:"Пароль должен содержать не менее 8 символов, буквы и цифры.", passwordSame:"Новый пароль должен отличаться от старого.", claimNotFound:"Бронь не найдена или не принадлежит вам.", claimNotConfirmed:"По этой брони нельзя подать обращение: её статус изменился.", claimNotStarted:"Занятие ещё не началось.", claimExpired:"Срок подачи обращения истёк (24 часа после окончания занятия).", claimExists:"По этой брони обращение уже отправлено.", claimAlreadyReviewed:"Это обращение уже рассмотрено.", claimBookingChanged:"Статус брони изменился, подтвердить обращение нельзя.", claimBadDecision:"Неизвестное решение.", claimPendingBlocksAttendance:"По этой брони есть обращение о неявке тренера. Сначала рассмотрите его.", replacementNotConfirmed:"Для замены обращение должно быть подтверждено.", replacementUsed:"Право на замену по этому обращению уже использовано."
   },
   en: {
     language:"Language", logout:"Log out", heroEyebrow:"PERSONAL TRAINING · BOOKING", heroTitle:"Your training.<br><span>Your time.</span>",
@@ -46,14 +56,76 @@ const translations = {
     book:"Book session →", booked:"Slot is occupied", bookedReason:"No places are available — another member has already booked this session.", free:"Available", trainer:"Trainer", booking:"Booking",
     bookingSuccess:"Booking saved successfully.", bookingNumber:"Booking ID", cancel:"Cancel booking", cancelConfirm:"Cancel this booking? The record will remain in history.",
     cancelled:"Booking cancelled. History was preserved.", attended:"Attended", noShow:"No-show", markAttended:"Attended", markNoShow:"No-show", attendanceUpdated:"Attendance updated.",
-    statusConfirmed:"Confirmed", statusCancelled:"Cancelled", statusAttended:"Attended", statusNoShow:"No-show", bookingLabel:"Booking", logoutFailed:"Could not end the session."
+    statusConfirmed:"Confirmed", statusCancelled:"Cancelled", statusAttended:"Attended", statusNoShow:"No-show", bookingLabel:"Booking", logoutFailed:"Could not end the session.",
+    trainerNoShowBtn:"Trainer did not come", trainerNoShowConfirm:"Report that the trainer did not come to the session?", claimStatusPending:"Request sent", statusTrainerAbsent:"Trainer absent", claimRejectedChip:"Request rejected",
+    chooseReplacement:"Choose a replacement session", replacementMode:"Choosing a replacement for booking {id}. Pick an available session.", replacementCancelMode:"Cancel replacement choice", bookReplacement:"Choose as replacement →", replacementDone:"Replacement: booking {id}", replacementConfirm:"Book this session as the replacement?",
+    claimsTab:"Requests", claimsHeading:"Trainer-absence requests", claimsHint:"Confirm the absence and the client gets one replacement.", claimConfirmBtn:"Confirm absence", claimRejectBtn:"Reject", claimsEmpty:"There are no requests yet.", loadingClaims:"Loading requests…",
+    claimAwaiting:"Awaiting decision", claimStatusConfirmed:"Absence confirmed", claimStatusRejected:"Rejected", claimReplacementUsed:"Replacement chosen", claimReplacementWaiting:"No replacement chosen yet", claimConfirmAsk:"Confirm the trainer's absence?", claimRejectAsk:"Reject this request?", claimClient:"Client", claimSubmitted:"Sent", claimPendingNote:"Attendance cannot be marked until the request is reviewed.",
+    goToLogin:"Go to sign in", requestNewLink:"Request a new link", resetChecking:"Checking the link…", trainingSpace:"YOUR TRAINING SPACE", twofaExpired:"The verification step expired. Sign in again.", twofaFormat:"Enter a six-digit code.", twofaLocked:"Too many attempts. Wait five minutes and sign in again.", twofaNotEnrolled:"Two-factor authentication is not set up for this account.", twofaInvalid:"Incorrect code. Try again.", resetEmailFormat:"Enter a valid e-mail address.", resetRateLimited:"Too many requests. Try again later.", resetInvalid:"The link is not valid. Request a new one.", resetExpired:"The link has expired. Request a new one.", resetUsed:"This link has already been used. Request a new one if needed.", passwordWeak:"The password must have at least 8 characters, including letters and digits.", passwordSame:"The new password must differ from the old one.", claimNotFound:"Booking not found or it does not belong to you.", claimNotConfirmed:"A request cannot be made for this booking: its status has changed.", claimNotStarted:"The session has not started yet.", claimExpired:"The time to file a request has passed (24 hours after the session ended).", claimExists:"A request for this booking has already been sent.", claimAlreadyReviewed:"This request has already been reviewed.", claimBookingChanged:"The booking status has changed, the request cannot be confirmed.", claimBadDecision:"Unknown decision.", claimPendingBlocksAttendance:"This booking has a trainer-absence request. Review it first.", replacementNotConfirmed:"The request must be confirmed before choosing a replacement.", replacementUsed:"The replacement for this request has already been used."
   }
 };
 let lang = localStorage.getItem("gym-language") || "ru";
 if (!translations[lang]) lang = "ru";
 let currentUser = null;
 let activeTab = "available";
+let replacement = null;   // {claimId, bookingId} while the client chooses a replacement session
 const t = (key) => translations[lang][key] || translations.ru[key] || key;
+
+const errorCodeKeys = {
+  "2FA_EXPIRED": "twofaExpired",
+  "2FA_LOCKED": "twofaLocked",
+  "2FA_NOT_ENROLLED": "twofaNotEnrolled",
+  "2FA_INVALID": "twofaInvalid",
+  "CODE_FORMAT": "twofaFormat",
+  "EMAIL_FORMAT": "resetEmailFormat",
+  "RESET_RATE_LIMITED": "resetRateLimited",
+  "RESET_INVALID": "resetInvalid",
+  "RESET_EXPIRED": "resetExpired",
+  "RESET_USED": "resetUsed",
+  "PASSWORD_WEAK": "passwordWeak",
+  "PASSWORD_SAME": "passwordSame",
+  "PASSWORD_MISMATCH": "passwordMismatch",
+  "CLAIM_NOT_FOUND": "claimNotFound",
+  "CLAIM_NOT_CONFIRMED": "claimNotConfirmed",
+  "CLAIM_NOT_STARTED": "claimNotStarted",
+  "CLAIM_EXPIRED": "claimExpired",
+  "CLAIM_EXISTS": "claimExists",
+  "CLAIM_ALREADY_REVIEWED": "claimAlreadyReviewed",
+  "CLAIM_BOOKING_CHANGED": "claimBookingChanged",
+  "CLAIM_BAD_DECISION": "claimBadDecision",
+  "CLAIM_PENDING": "claimPendingBlocksAttendance",
+  "REPLACEMENT_NOT_CONFIRMED": "replacementNotConfirmed",
+  "REPLACEMENT_USED": "replacementUsed"
+};
+function setMsg(el, key, fallback = "", isError = false) {
+  if (!el) return;
+  el.dataset.msgKey = key || "";
+  el.textContent = key ? t(key) : fallback;
+  if (el.classList.contains("form-message")) el.classList.toggle("error-text", isError);
+}
+function refreshActiveMessages() {
+  ["login-error", "twofa-error", "forgot-message", "reset-message", "notice"].forEach(id => {
+    const el = $(id);
+    if (el && !el.classList.contains("hidden") && el.dataset.msgKey) {
+      el.textContent = t(el.dataset.msgKey);
+    }
+  });
+}
+function onlyDate(value) {
+  const date = new Date(value);
+  if (lang === "kk") {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Almaty", year: "numeric", month: "numeric", day: "numeric"
+    }).formatToParts(date);
+    const get = type => parts.find(p => p.type === type).value;
+    const months = ["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+    return `${get("day")} ${months[Number(get("month")) - 1]} ${get("year")} ж.`;
+  }
+  return new Intl.DateTimeFormat(locale(), {
+    timeZone: "Asia/Almaty", day: "numeric", month: "long", year: "numeric"
+  }).format(date);
+}
+
 
 function applyLanguage() {
   document.documentElement.lang = lang;
@@ -61,12 +133,14 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  refreshActiveMessages();
   if (currentUser) {
     $("welcome-title").textContent = currentUser.role === "Reception" ? t("receptionTitle") : t("memberTitle");
     $("welcome-copy").textContent = currentUser.role === "Reception" ? t("receptionCopy") : t("memberCopy");
     $("bookings-heading").textContent = currentUser.role === "Reception" ? t("allBookings") : t("myBookings");
     if (currentUser.role === "Member") loadProgress();
-    if (activeTab === "available") loadSessions(); else loadBookings();
+    renderReplaceBanner();
+    if (activeTab === "available") loadSessions(); else if (activeTab === "claims") loadClaims(); else loadBookings();
   }
 }
 $("language-select").addEventListener("change", e => {
@@ -89,9 +163,10 @@ async function api(url, options = {}) {
   }
   return data;
 }
-function showNotice(message, bad = false) {
+function showNotice(message, bad = false, key = "") {
   const el = $("notice");
-  el.textContent = message;
+  el.dataset.msgKey = key;
+  el.textContent = key ? t(key) : message;
   el.classList.toggle("bad", bad);
   el.classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -144,8 +219,10 @@ function showApp(user) {
   $("welcome-copy").textContent = user.role === "Reception" ? t("receptionCopy") : t("memberCopy");
   $("bookings-heading").textContent = user.role === "Reception" ? t("allBookings") : t("myBookings");
   document.querySelector('[data-tab="available"]').classList.toggle("hidden", user.role === "Reception");
+  document.querySelector('[data-tab="claims"]').classList.toggle("hidden", user.role !== "Reception");
+  replacement = null;
   applyLanguage();
-  if (user.role === "Reception") { $("progress-panel").classList.add("hidden"); switchTab("bookings"); }
+  if (user.role === "Reception") { $("progress-panel").classList.add("hidden"); switchTab("bookings"); refreshClaimsBadge(); }
   else { $("progress-panel").classList.remove("hidden"); loadProgress(); switchTab("available"); }
 }
 function showTwoFactor() {
@@ -157,6 +234,7 @@ function showTwoFactor() {
 }
 function showLogin() {
   currentUser = null;
+  replacement = null;
   $("notice").classList.add("hidden");
   $("login-error").textContent = "";
   $("app-view").classList.add("hidden");
@@ -181,19 +259,19 @@ async function loadSessions() {
         <p class="trainer">${escapeHtml(s.trainer)}</p>
         <p class="specialty">${escapeHtml(s.specialization || "")}</p>
         <div class="session-time">${time(s.start_time)} – ${time(s.end_time)}</div>
-        <div class="session-date">${dateTime(s.start_time).split(",")[0]}</div>
+        <div class="session-date">${onlyDate(s.start_time)}</div>
         <p class="location">⌖ ${escapeHtml(s.location)}</p>
         <div class="session-footer ${occupied ? "session-footer-occupied" : "session-footer-free"}">
           ${occupied
             ? `<button class="button button-booked" type="button" disabled aria-disabled="true">${t("statusOccupied")}</button><p class="slot-reason">${t("bookedReason")}</p><button class="button button-ghost nearest-button" type="button" data-nearest="${escapeHtml(s.session_id)}">${t("findNearest")}</button>`
             : unavailable
               ? `<button class="button button-booked" type="button" disabled>${t("statusUnavailable")}</button>`
-              : `<button class="button button-primary" type="button" data-book="${escapeHtml(s.session_id)}">${t("book")}</button>`}
+              : `<button class="button button-primary" type="button" data-book="${escapeHtml(s.session_id)}">${replacement ? t("bookReplacement") : t("book")}</button>`}
         </div>
       </article>`;
     }).join("");
     if (!list.innerHTML.trim()) list.innerHTML = `<div class="empty">${t("noSessions")}</div>`;
-    list.querySelectorAll("[data-book]").forEach(btn => btn.addEventListener("click", () => createBooking(btn.dataset.book, btn)));
+    list.querySelectorAll("[data-book]").forEach(btn => btn.addEventListener("click", () => replacement ? bookReplacement(btn.dataset.book, btn) : createBooking(btn.dataset.book, btn)));
     list.querySelectorAll("[data-nearest]").forEach(btn => btn.addEventListener("click", () => findNearest(btn.dataset.nearest, btn)));
   } catch (e) { list.innerHTML = `<div class="empty">${escapeHtml(e.message)}</div>`; }
 }
@@ -237,23 +315,39 @@ async function createBooking(sessionId, button) {
     switchTab("bookings");
   } catch (e) { showNotice(e.message, true); button.disabled = false; }
 }
-const statusKeys = { Confirmed:"statusConfirmed", Cancelled:"statusCancelled", Attended:"statusAttended", "No-show":"statusNoShow" };
+const statusKeys = { Confirmed:"statusConfirmed", Cancelled:"statusCancelled", Attended:"statusAttended", "No-show":"statusNoShow", "Trainer-absent":"statusTrainerAbsent" };
 async function loadBookings() {
   const list = $("bookings-list");
   list.innerHTML = `<div class="empty">${t("loadingBookings")}</div>`;
   try {
     const { bookings } = await api("/api/bookings");
     if (!bookings.length) { list.innerHTML = `<div class="empty">${t("noBookings")}</div>`; return; }
-    list.innerHTML = bookings.map(b => `
+    const isMember = currentUser.role === "Member", isReception = currentUser.role === "Reception";
+    list.innerHTML = bookings.map(b => {
+      const pending = b.claim_status === "Pending";
+      const chips = [`<span class="status ${escapeHtml(b.status)}">${t(statusKeys[b.status])}</span>`];
+      if (pending) chips.unshift(`<span class="status Pending">${isReception ? t("claimAwaiting") : t("claimStatusPending")}</span>`);
+      if (b.claim_status === "Rejected") chips.push(`<span class="status Rejected">${t("claimRejectedChip")}</span>`);
+      const actions = [];
+      if (isMember && b.status === "Confirmed" && !b.started) actions.push(`<button class="button button-danger" data-cancel="${escapeHtml(b.booking_id)}">${t("cancel")}</button>`);
+      if (isMember && b.can_report_absence) actions.push(`<button class="button button-warn" data-absence="${escapeHtml(b.booking_id)}">${t("trainerNoShowBtn")}</button>`);
+      if (isMember && b.can_choose_replacement) actions.push(`<button class="button button-primary" data-replace-claim="${escapeHtml(b.claim_id)}" data-replace-booking="${escapeHtml(b.booking_id)}">${t("chooseReplacement")}</button>`);
+      if (isReception && b.status === "Confirmed" && !pending) actions.push(`<button class="button button-ghost" data-attendance="${escapeHtml(b.booking_id)}" data-status="Attended">${t("markAttended")}</button><button class="button button-ghost" data-attendance="${escapeHtml(b.booking_id)}" data-status="No-show">${t("markNoShow")}</button>`);
+      const note = (isReception && pending) ? `<div class="booking-note">${t("claimPendingNote")}</div>`
+        : b.replacement_booking_id ? `<div class="booking-note">${t("replacementDone").replace("{id}", escapeHtml(b.replacement_booking_id))}</div>` : "";
+      return `
       <article class="booking-card">
         <div>
           <div class="booking-title">${escapeHtml(b.trainer)} · ${escapeHtml(b.location)}</div>
-          <div class="booking-meta">${t("bookingLabel")} ${escapeHtml(b.booking_id)} · ${dateTime(b.start_time)} – ${time(b.end_time)}${currentUser.role === "Reception" ? ` · ${escapeHtml(b.member_name)}` : ""}</div>
-          ${currentUser.role === "Member" && b.status === "Confirmed" ? `<div class="booking-actions"><button class="button button-danger" data-cancel="${escapeHtml(b.booking_id)}">${t("cancel")}</button></div>` : ""}
-          ${currentUser.role === "Reception" && b.status === "Confirmed" ? `<div class="booking-actions"><button class="button button-ghost" data-attendance="${escapeHtml(b.booking_id)}" data-status="Attended">${t("markAttended")}</button><button class="button button-ghost" data-attendance="${escapeHtml(b.booking_id)}" data-status="No-show">${t("markNoShow")}</button></div>` : ""}
+          <div class="booking-meta">${t("bookingLabel")} ${escapeHtml(b.booking_id)} · ${dateTime(b.start_time)} – ${time(b.end_time)}${isReception ? ` · ${escapeHtml(b.member_name)}` : ""}</div>
+          ${note}
+          ${actions.length ? `<div class="booking-actions">${actions.join("")}</div>` : ""}
         </div>
-        <span class="status ${escapeHtml(b.status)}">${t(statusKeys[b.status])}</span>
-      </article>`).join("");
+        <div class="status-stack">${chips.join("")}</div>
+      </article>`;
+    }).join("");
+    list.querySelectorAll("[data-absence]").forEach(btn => btn.addEventListener("click", () => reportAbsence(btn.dataset.absence, btn)));
+    list.querySelectorAll("[data-replace-claim]").forEach(btn => btn.addEventListener("click", () => startReplacement(btn.dataset.replaceClaim, btn.dataset.replaceBooking)));
     list.querySelectorAll("[data-cancel]").forEach(btn => btn.addEventListener("click", () => cancelBooking(btn.dataset.cancel)));
     list.querySelectorAll("[data-attendance]").forEach(btn => btn.addEventListener("click", () => updateAttendance(btn.dataset.attendance, btn.dataset.status)));
   } catch (e) { list.innerHTML = `<div class="empty">${escapeHtml(e.message)}</div>`; }
@@ -271,12 +365,92 @@ async function updateAttendance(id, status) {
     showNotice(message || t("attendanceUpdated")); await loadBookings(); await loadProgress();
   } catch (e) { showNotice(e.message, true); }
 }
+async function reportAbsence(bookingId, button) {
+  if (!confirm(t("trainerNoShowConfirm"))) return;
+  button.disabled = true;
+  try {
+    const { message } = await api(`/api/bookings/${encodeURIComponent(bookingId)}/trainer-absence`, { method:"POST", body:"{}" });
+    showNotice(message || t("claimStatusPending"));
+  } catch (e) { showNotice(e.message, true); }
+  await loadBookings();
+}
+function renderReplaceBanner() {
+  const banner = $("replace-banner");
+  if (!replacement) { banner.classList.add("hidden"); return; }
+  $("replace-text").textContent = t("replacementMode").replace("{id}", replacement.bookingId);
+  banner.classList.remove("hidden");
+}
+function startReplacement(claimId, bookingId) {
+  replacement = { claimId, bookingId };
+  renderReplaceBanner();
+  switchTab("available");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function stopReplacement() { replacement = null; renderReplaceBanner(); if (activeTab === "available") loadSessions(); }
+async function bookReplacement(sessionId, button) {
+  if (!replacement || !confirm(t("replacementConfirm"))) return;
+  button.disabled = true;
+  try {
+    const { booking, message } = await api(`/api/claims/${encodeURIComponent(replacement.claimId)}/replacement`, { method:"POST", body:JSON.stringify({ sessionId }) });
+    replacement = null; renderReplaceBanner();
+    showNotice(`${message} ${t("bookingNumber")}: ${booking.booking_id}`);
+    await loadBookings(); await loadSessions();
+    switchTab("bookings");
+  } catch (e) {
+    // The place may have been taken a second ago. The right to a replacement is NOT spent, the client can pick another session.
+    showNotice(e.message, true); await loadSessions();
+  }
+}
+async function refreshClaimsBadge() {
+  if (!currentUser || currentUser.role !== "Reception") return;
+  try {
+    const { claims } = await api("/api/claims");
+    const n = claims.filter(c => c.status === "Pending").length;
+    $("claims-badge").textContent = String(n);
+    $("claims-badge").classList.toggle("hidden", n === 0);
+  } catch (_) { /* the badge is optional */ }
+}
+async function loadClaims() {
+  const list = $("claims-list");
+  list.innerHTML = `<div class="empty">${t("loadingClaims")}</div>`;
+  try {
+    const { claims } = await api("/api/claims");
+    const n = claims.filter(c => c.status === "Pending").length;
+    $("claims-badge").textContent = String(n); $("claims-badge").classList.toggle("hidden", n === 0);
+    if (!claims.length) { list.innerHTML = `<div class="empty">${t("claimsEmpty")}</div>`; return; }
+    const chipFor = c => c.status === "Pending" ? `<span class="status Pending">${t("claimAwaiting")}</span>`
+      : c.status === "Confirmed" ? `<span class="status Trainer-absent">${t("claimStatusConfirmed")}</span>`
+      : `<span class="status Rejected">${t("claimStatusRejected")}</span>`;
+    list.innerHTML = claims.map(c => `
+      <article class="booking-card">
+        <div>
+          <div class="booking-title">${t("claimClient")}: ${escapeHtml(c.member_name)} · ${t("trainer")}: ${escapeHtml(c.trainer)}</div>
+          <div class="booking-meta">${t("bookingLabel")} ${escapeHtml(c.booking_id)} · ${dateTime(c.start_time)} – ${time(c.end_time)} · ${escapeHtml(c.location)}</div>
+          <div class="booking-meta">${t("claimSubmitted")}: ${dateTime(c.created_at)}</div>
+          ${c.status === "Confirmed" ? `<div class="booking-note">${c.replacement_booking_id ? t("replacementDone").replace("{id}", escapeHtml(c.replacement_booking_id)) : t("claimReplacementWaiting")}</div>` : ""}
+          ${c.status === "Pending" ? `<div class="booking-actions"><button class="button button-confirm" data-review="confirm" data-claim="${escapeHtml(c.claim_id)}">${t("claimConfirmBtn")}</button><button class="button button-ghost" data-review="reject" data-claim="${escapeHtml(c.claim_id)}">${t("claimRejectBtn")}</button></div>` : ""}
+        </div>
+        <div class="status-stack">${chipFor(c)}</div>
+      </article>`).join("");
+    list.querySelectorAll("[data-review]").forEach(btn => btn.addEventListener("click", () => reviewClaim(btn.dataset.claim, btn.dataset.review)));
+  } catch (e) { list.innerHTML = `<div class="empty">${escapeHtml(e.message)}</div>`; }
+}
+async function reviewClaim(claimId, decision) {
+  if (!confirm(t(decision === "confirm" ? "claimConfirmAsk" : "claimRejectAsk"))) return;
+  try {
+    const { message } = await api(`/api/claims/${encodeURIComponent(claimId)}/review`, { method:"POST", body:JSON.stringify({ decision }) });
+    showNotice(message);
+  } catch (e) { showNotice(e.message, true); }
+  await loadClaims();
+}
 function switchTab(tab) {
   activeTab = tab;
   $("available-panel").classList.toggle("hidden", tab !== "available");
   $("bookings-panel").classList.toggle("hidden", tab !== "bookings");
+  $("claims-panel").classList.toggle("hidden", tab !== "claims");
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  if (tab === "available") loadSessions(); else loadBookings();
+  renderReplaceBanner();
+  if (tab === "available") loadSessions(); else if (tab === "claims") loadClaims(); else loadBookings();
 }
 function showRecovery(view) {
   ["login-view","forgot-view","reset-view","twofa-view","app-view"].forEach(id => $(id).classList.add("hidden"));
@@ -288,19 +462,51 @@ $("forgot-back").addEventListener("click", () => showLogin());
 $("forgot-form").addEventListener("submit", async e => {
   e.preventDefault(); const email = new FormData(e.currentTarget).get("email");
   const out = $("forgot-message"); out.textContent = "";
-  try { const result = await api("/api/password/forgot", { method:"POST", body:JSON.stringify({ email }) }); out.textContent = result.message || t("resetLinkSent"); }
-  catch (err) { out.textContent = err.message; out.classList.add("error-text"); }
+  try { const result = await api("/api/password/forgot", { method:"POST", body:JSON.stringify({ email }) }); setMsg(out, "resetLinkSent", result.message, false); }
+  catch (err) { setMsg(out, errorCodeKeys[err.code] || "", err.message, true); }
 });
+const resetToken = () => new URLSearchParams(location.hash.slice(1)).get("reset-password");
+function leaveResetLink() { history.replaceState(null, "", location.pathname + location.search); }
 $("reset-form").addEventListener("submit", async e => {
-  e.preventDefault(); const data = new FormData(e.currentTarget);
+  e.preventDefault();
+  const form = e.currentTarget;                       // keep it: currentTarget is null after the first await
+  const data = new FormData(form);
   const password = data.get("password"), confirmPassword = data.get("confirmPassword");
-  const out = $("reset-message"); out.textContent = "";
-  if (password !== confirmPassword) { out.textContent = t("passwordMismatch"); return; }
-  const token = new URLSearchParams(location.hash.slice(1))
-    .get("reset-password");
-  try { const result = await api("/api/password/reset", { method:"POST", body:JSON.stringify({ token, password }) }); out.textContent = result.message || "OK"; }
-  catch (err) { out.textContent = err.message; out.classList.add("error-text"); }
+  const out = $("reset-message"); out.textContent = ""; out.classList.remove("error-text");
+  const lock = () => [...form.querySelectorAll("input, button[type=submit]")].forEach(el => el.disabled = true);
+  if (password !== confirmPassword) { setMsg(out, "passwordMismatch", "", true); return; }
+  try {
+    const result = await api("/api/password/reset", { method:"POST", body:JSON.stringify({ token: resetToken(), password, confirmPassword }) });
+    out.textContent = result.message || "OK";
+    form.reset(); leaveResetLink();                   // the link is spent: remove it from the address bar
+    lock();
+    $("reset-to-login").classList.remove("hidden");
+  } catch (err) {
+    setMsg(out, errorCodeKeys[err.code] || "", err.message, true);
+    if (["RESET_INVALID", "RESET_EXPIRED", "RESET_USED"].includes(err.code)) {
+      lock();
+      $("reset-new-link").classList.remove("hidden");
+    }
+  }
 });
+$("reset-to-login").addEventListener("click", () => { leaveResetLink(); showLogin(); });
+$("reset-new-link").addEventListener("click", () => { leaveResetLink(); showRecovery("forgot-view"); $("forgot-message").textContent = ""; });
+// Opening the e-mail link: check it first, so an expired or already used link shows a clear message instead of an empty form.
+async function openResetLink() {
+  showRecovery("reset-view");
+  const form = $("reset-form"), out = $("reset-message");
+  form.reset(); out.classList.remove("error-text"); out.textContent = t("resetChecking");
+  $("reset-to-login").classList.add("hidden"); $("reset-new-link").classList.add("hidden");
+  [...form.querySelectorAll("input, button[type=submit]")].forEach(el => el.disabled = false);
+  try {
+    await api("/api/password/reset/check", { method:"POST", body:JSON.stringify({ token: resetToken() }) });
+    out.textContent = "";
+  } catch (err) {
+    out.textContent = err.message; out.classList.add("error-text");
+    [...form.querySelectorAll("input, button[type=submit]")].forEach(el => el.disabled = true);
+    $("reset-new-link").classList.remove("hidden");
+  }
+}
 
 $("login-form").addEventListener("submit", async e => {
   e.preventDefault();
@@ -311,7 +517,7 @@ $("login-form").addEventListener("submit", async e => {
     const result = await api("/api/login", { method:"POST", body:JSON.stringify({ username:form.get("username"), password:form.get("password") }) });
     loginForm.reset();
     if (result.twoFactorRequired) showTwoFactor();
-  } catch (err) { $("login-error").textContent = err.message; }
+  } catch (err) { setMsg($("login-error"), errorCodeKeys[err.code] || "", err.message); }
 });
 $("twofa-form").addEventListener("submit", async e => {
   e.preventDefault();
@@ -323,11 +529,12 @@ $("twofa-form").addEventListener("submit", async e => {
     codeForm.reset();
     showApp(result.user);
   } catch (err) {
+    const k = errorCodeKeys[err.code] || "";
     if (["2FA_EXPIRED", "2FA_LOCKED", "2FA_NOT_ENROLLED"].includes(err.code)) {
       showLogin();
-      $("login-error").textContent = err.message;
+      setMsg($("login-error"), k, err.message);
     } else {
-      $("twofa-error").textContent = err.message;
+      setMsg($("twofa-error"), k, err.message);
     }
   }
 });
@@ -344,11 +551,13 @@ $("logout-btn").addEventListener("click", async () => { try { await api("/api/lo
 $("refresh-sessions").addEventListener("click", loadSessions);
 $("only-available").addEventListener("change", loadSessions);
 $("refresh-bookings").addEventListener("click", loadBookings);
+$("refresh-claims").addEventListener("click", loadClaims);
+$("replace-cancel").addEventListener("click", stopReplacement);
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 (async function init() {
   applyLanguage();
   if (new URLSearchParams(location.hash.slice(1)).has("reset-password")) {
-    showRecovery("reset-view");
+    await openResetLink();
     return;
   }
   try { const { user, pending } = await api("/api/me"); if (user) showApp(user); else if (pending) showTwoFactor(); }

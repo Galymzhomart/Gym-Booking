@@ -54,10 +54,12 @@
     <section id="reset-view" class="login-layout hidden">
       <div class="hero"><p class="eyebrow" data-i18n="accountRecovery">ACCOUNT RECOVERY</p><h1 data-i18n="newPasswordTitle">Новый пароль</h1><p class="hero-copy" data-i18n="newPasswordCopy">Создайте новый пароль для своего аккаунта.</p></div>
       <form id="reset-form" class="panel login-card"><h2 data-i18n="newPasswordTitle">Новый пароль</h2>
-        <label><span data-i18n="newPassword">Новый пароль</span><input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="200"></label>
-        <label><span data-i18n="confirmPassword">Повторите пароль</span><input name="confirmPassword" type="password" autocomplete="new-password" required minlength="10" maxlength="200"></label>
+        <label><span data-i18n="newPassword">Новый пароль</span><input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+        <label><span data-i18n="confirmPassword">Повторите пароль</span><input name="confirmPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="200"></label>
         <button class="button button-primary full" type="submit" data-i18n="savePassword">Сохранить пароль</button>
         <p id="reset-message" class="form-message" role="status"></p>
+        <button id="reset-to-login" class="button button-ghost full hidden" type="button"><span data-i18n="goToLogin">Перейти ко входу</span><span>→</span></button>
+        <button id="reset-new-link" class="button button-ghost full hidden" type="button" data-i18n="requestNewLink">Запросить новую ссылку</button>
       </form>
     </section>
 
@@ -79,12 +81,13 @@
 
     <section id="app-view" class="hidden">
       <div class="welcome-row">
-        <div><p class="eyebrow">YOUR TRAINING SPACE</p><h1 id="welcome-title">Бронирования</h1><p id="welcome-copy" class="subcopy">Управляй своими занятиями и следи за расписанием.</p></div>
+        <div><p class="eyebrow" data-i18n="trainingSpace">YOUR TRAINING SPACE</p><h1 id="welcome-title">Бронирования</h1><p id="welcome-copy" class="subcopy">Управляй своими занятиями и следи за расписанием.</p></div>
         <div class="date-chip"><span class="live-dot"></span><span data-i18n="dbConnected">PostgreSQL connected</span></div>
       </div>
       <nav class="tabs" aria-label="Sections">
         <button class="tab active" data-tab="available" data-i18n="availableSessions">Свободные занятия</button>
         <button class="tab" data-tab="bookings" data-i18n="bookings">Бронирования</button>
+        <button class="tab hidden" data-tab="claims"><span data-i18n="claimsTab">Обращения</span><span id="claims-badge" class="badge hidden"></span></button>
       </nav>
       <div id="notice" class="notice hidden" role="status"></div>
       <section id="progress-panel" class="progress-panel hidden">
@@ -92,12 +95,17 @@
         <div class="progress-track"><span id="progress-fill"></span></div>
       </section>
       <section id="available-panel">
+        <div id="replace-banner" class="replace-banner hidden" role="status"><span id="replace-text"></span><button id="replace-cancel" class="button button-ghost" type="button" data-i18n="replacementCancelMode">Отменить выбор замены</button></div>
         <div class="section-heading"><div><h2 data-i18n="chooseTraining">Выбери тренировку</h2><p data-i18n="futureSessions">Показываются будущие занятия активных тренеров.</p></div><div class="schedule-actions"><label class="filter-label"><input id="only-available" type="checkbox"> <span data-i18n="onlyAvailableToMe">Только доступные мне</span></label><button id="refresh-sessions" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div></div>
         <div id="sessions-list" class="cards-grid"></div>
       </section>
       <section id="bookings-panel" class="hidden">
         <div class="section-heading"><div><h2 id="bookings-heading">Мои бронирования</h2><p data-i18n="cancelledHistory">Отменённые записи остаются в истории.</p></div><button id="refresh-bookings" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div>
         <div id="bookings-list" class="booking-list"></div>
+      </section>
+      <section id="claims-panel" class="hidden">
+        <div class="section-heading"><div><h2 data-i18n="claimsHeading">Обращения о неявке тренера</h2><p data-i18n="claimsHint">Подтвердите неявку, и клиент получит одну замену.</p></div><button id="refresh-claims" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div>
+        <div id="claims-list" class="booking-list"></div>
       </section>
     </section>
     <footer>GYM BOOKING SYSTEM <span>·</span> PostgreSQL</footer>
