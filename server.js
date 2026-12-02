@@ -6,6 +6,7 @@ const PgSession = require("connect-pg-simple")(session);
 const { Pool } = require("pg");
 const path = require("path");
 const { twofaRoutes, PENDING_TTL_MS } = require("./twofa_routes");
+const { registrationRoutes } = require("./registration_routes");
 
 const { passwordRoutes } = require("./password_routes");
 const { resetMessages } = require("./reset_messages");
@@ -186,6 +187,7 @@ app.post("/api/logout", (req, res) => {
 });
 
 app.use("/api", twofaRoutes(pool, isProduction, message));
+app.use("/api", registrationRoutes(pool, requireRole, message));
 
 const mailer = createMailer();
 app.use("/api", passwordRoutes(pool, message, mailer));

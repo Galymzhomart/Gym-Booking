@@ -37,8 +37,30 @@
         <label><span data-i18n="password">Пароль</span><input name="password" type="password" autocomplete="current-password" required data-i18n-placeholder="passwordPlaceholder" placeholder="Введите пароль"></label>
         <button class="button button-primary full" type="submit"><span data-i18n="login">Войти</span><span>→</span></button>
         <button id="forgot-password-link" class="text-link" type="button" data-i18n="forgotPassword">Забыли пароль?</button>
+        <button id="register-link" class="text-link" type="button" data-i18n="registerTitle">Зарегистрироваться</button>
         <p id="login-error" class="error-text" role="alert"></p>
         <p class="small-note" data-i18n="demoNote">Демо-аккаунты и пароли указаны в README после запуска demo_seed.sql.</p>
+      </form>
+    </section>
+
+    <section id="register-view" class="login-layout hidden">
+      <form id="register-form" class="panel login-card">
+        <h2 data-i18n="registerTitle">Зарегистрироваться</h2>
+        <p data-i18n="registerTrial">7 дней бесплатного пробного абонемента.</p>
+        <label><span data-i18n="registerName">Имя и фамилия</span><input name="fullName" autocomplete="name" maxlength="100" required></label>
+        <label><span data-i18n="username">Логин</span><input name="username" autocomplete="username" minlength="3" maxlength="50" required></label>
+        <label><span data-i18n="registerEmail">Электронная почта</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <p data-i18n="registerEmailHelp">На эту почту придёт ссылка для сброса пароля.</p>
+        <label><span data-i18n="password">Пароль</span><input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="72" required></label>
+        <p data-i18n="registerInputHelp"></p>
+        <div id="register-setup" class="hidden">
+          <p data-i18n="registerKeyHelp"></p>
+          <p><code id="register-key"></code></p>
+          <label><span data-i18n="registerCode">Код из приложения</span><input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
+        </div>
+        <button class="button button-primary full" type="submit"><span id="register-submit" data-i18n="registerContinue">Продолжить</span></button>
+        <p id="register-message" class="form-message" role="status"></p>
+        <button id="register-back" class="button button-ghost full" type="button" data-i18n="backToLogin">Вернуться ко входу</button>
       </form>
     </section>
 
@@ -84,6 +106,7 @@
         <div><p class="eyebrow" data-i18n="trainingSpace">YOUR TRAINING SPACE</p><h1 id="welcome-title">Бронирования</h1><p id="welcome-copy" class="subcopy">Управляй своими занятиями и следи за расписанием.</p></div>
         <div class="date-chip"><span class="live-dot"></span><span data-i18n="dbConnected">PostgreSQL connected</span></div>
       </div>
+      <p id="trial-expiry" class="subcopy hidden"></p>
       <nav class="tabs" aria-label="Sections">
         <button class="tab active" data-tab="available" data-i18n="availableSessions">Свободные занятия</button>
         <button class="tab" data-tab="bookings" data-i18n="bookings">Бронирования</button>
