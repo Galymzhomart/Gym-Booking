@@ -199,6 +199,7 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   if ($("trainer-search")) $("trainer-search").placeholder = t("trainerSearchPlaceholder");
   refreshActiveMessages();
+  renderProfileSummary();
   renderTrialExpiry();
   if (currentUser) {
     $("welcome-title").textContent = currentUser.role === "Reception" ? t("receptionTitle") : t("memberTitle");
@@ -277,35 +278,55 @@ function time(value) {
   return new Intl.DateTimeFormat(locale(), { timeZone:"Asia/Almaty", hour:"2-digit", minute:"2-digit" }).format(new Date(value));
 }
 function initials(value) { return String(value || "ME").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase() || "ME"; }
-async function openProfile() {
-  const panel = $("profile-panel"); panel.classList.remove("hidden");
-  $("profile-name").textContent = "…"; $("profile-email").textContent = "—";
-  try {
-    const { profile } = await api("/api/profile");
-    $("profile-name").textContent = profile.full_name || currentUser?.memberId || "—";
-    $("profile-email").textContent = profile.email || "—";
-    const initialsText = initials(profile.full_name || currentUser?.memberId);
-    $("profile-initials").textContent = initialsText; $("profile-avatar").textContent = initialsText;
-    const status = profile.membership_status || "None";
-    const statusKey = status === "Active" ? "activeMembership" : status === "Suspended" ? "frozenMembership" : status === "Expired" ? "expiredMembership" : "noMembership";
-    $("membership-status").textContent = t(statusKey);
-    $("membership-expiry").textContent = profile.membership_expiry ? onlyDate(profile.membership_expiry) : "—";
-    const days = profile.membership_expiry ? Math.ceil((new Date(profile.membership_expiry + "T00:00:00") - new Date(new Date().toISOString().slice(0,10)+"T00:00:00"))/86400000) : null;
-    $("membership-days").textContent = status === "Active" && days !== null ? String(Math.max(0,days)) : "—";
-    $("membership-visits").textContent = profile.visits_remaining ?? "—";
-    const freeze = $("membership-freeze");
-    if (status === "Suspended" && profile.freeze_start && profile.freeze_end) { freeze.textContent = `${profile.freeze_start} — ${profile.freeze_end}`; freeze.classList.remove("hidden"); }
-    else { freeze.textContent = ""; freeze.classList.add("hidden"); }
-  } catch (err) { $("profile-name").textContent = err.message; }
+let profileSummary = null;
+function renderProfileSummary() {
+  if (!profileSummary) return;
+  const { state, expiry, daysLeft, visitsRemaining, freeze } = profileSummary;
+  const labels = { active: "membershipStateActive", frozen: "membershipStateFrozen", expired: "membershipStateExpired", inactive: "membershipStateNone" };
+  $("membership-status").textContent = t(labels[state]);
+  $("profile-membership-expiry").textContent = expiry ? dateOnly(expiry) : "—";
+  $("membership-days").textContent = daysLeft ?? "—";
+  $("membership-visits").textContent = visitsRemaining ?? "—";
+  const note = $("membership-freeze");
+  const showFreeze = freeze && (state === "active" || state === "frozen");
+  note.classList.toggle("hidden", !showFreeze);
+  note.textContent = showFreeze
+    ? fill(t(freeze.phase === "current" ? "freezeCurrent" : "freezeUpcoming"), { from: dateOnly(freeze.startDate), to: dateOnly(freeze.endDate) })
+    : "";
 }
-function closeProfile() { $("profile-panel").classList.add("hidden"); }
+
+async function openProfile() {
+  const user = currentUser;
+  if (user?.role !== "Member") return;
+  const panel = $("profile-panel");
+  panel.classList.remove("hidden");
+  $("profile-name").textContent = "…";
+  $("profile-email").textContent = "—";
+  try {
+    const [{ profile }, summary] = await Promise.all([api("/api/profile"), api("/api/membership/summary")]);
+    if (user !== currentUser || panel.classList.contains("hidden")) return;
+    $("profile-name").textContent = profile.full_name || user.memberId;
+    $("profile-email").textContent = profile.email || "—";
+    const initialsText = initials(profile.full_name || user.memberId);
+    $("profile-initials").textContent = initialsText;
+    $("profile-avatar").textContent = initialsText;
+    profileSummary = summary;
+    renderProfileSummary();
+  } catch (err) {
+    if (user === currentUser) $("profile-name").textContent = err.message;
+  }
+}
+function closeProfile() {
+  $("profile-panel").classList.add("hidden");
+  profileSummary = null;
+}
 function showApp(user) {
   currentUser = user;
   loadTrialExpiry(user);
   ["login-view","forgot-view","reset-view","twofa-view","register-view"].forEach(id => $(id).classList.add("hidden"));
   $("app-view").classList.remove("hidden");
   $("user-area").classList.remove("hidden");
-  $("user-label").textContent = user.role === "Reception" ? "Reception" : `Member · ${user.memberId}`;
+  $("profile-open").classList.toggle("hidden", user.role !== "Member");
   $("profile-avatar").textContent = user.role === "Reception" ? "RC" : initials(user.memberId);
   $("welcome-title").textContent = user.role === "Reception" ? t("receptionTitle") : t("memberTitle");
   $("welcome-copy").textContent = user.role === "Reception" ? t("receptionCopy") : t("memberCopy");
@@ -325,6 +346,7 @@ function showTwoFactor() {
   $("twofa-form").elements.code.focus();
 }
 function showLogin() {
+  closeProfile();
   currentUser = null;
   replacement = null;
   membership = null;
@@ -816,7 +838,13 @@ $("back-to-login").addEventListener("click", async () => {
 });
 $("logout-btn").addEventListener("click", async () => { try { await api("/api/logout", { method:"POST", body:"{}" }); } finally { closeProfile(); showLogin(); } });
 $("profile-open").addEventListener("click", openProfile); $("profile-close").addEventListener("click", closeProfile); $("profile-panel").addEventListener("click", e => { if(e.target === $("profile-panel")) closeProfile(); }); $("profile-logout").addEventListener("click", async () => { try { await api("/api/logout", {method:"POST",body:"{}"}); } finally { closeProfile(); showLogin(); } });
-$("trainer-search").addEventListener("input", loadSessions);
+let trainerSearchTimer;
+$("trainer-search").addEventListener("input", () => {
+  clearTimeout(trainerSearchTimer);
+  trainerSearchTimer = setTimeout(() => {
+    if (currentUser && activeTab === "available") loadSessions();
+  }, 200);
+});
 $("refresh-sessions").addEventListener("click", loadSessions);
 $("only-available").addEventListener("change", loadSessions);
 $("refresh-bookings").addEventListener("click", loadBookings);

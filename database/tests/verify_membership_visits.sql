@@ -20,7 +20,7 @@ BEGIN
     VALUES
         ('M-MVT1', 'Active Member',       'Active',    today - 10, today + 19, 8),
         ('M-MVT2', 'Expired Member',      'Active',    today - 35, today - 2,  8),
-        ('M-MVT3', 'No Membership',       'Suspended', NULL,       NULL,       0);
+        ('M-MVT3', 'No Membership',       'Suspended', NULL,       today - 1,  0);
 
     -- Create sessions: 1 old (before membership_start), 7 inside current membership, 1 future
     INSERT INTO public.sessions (session_id, trainer_id, start_time, end_time, location)

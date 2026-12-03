@@ -201,12 +201,12 @@ app.use("/api", passwordRoutes(pool, message, mailer));
 app.get("/api/profile", requireRole("Member"), async (req, res) => {
   try {
     const result = await pool.query(`
-      SELECT full_name, membership_status, membership_expiry
+      SELECT full_name, membership_status, to_char(membership_expiry, 'YYYY-MM-DD') AS membership_expiry,
+             public.app_member_profile_email($2, member_id) AS email
       FROM public.members WHERE member_id = $1
-    `, [req.session.user.memberId]);
+    `, [req.session.user.memberId, req.session.user.userId]);
     if (!result.rows.length) return res.status(404).json({ error: message(req, "notFound") });
-    const row = result.rows[0];
-    res.json({ profile: { ...row, email: null, visits_remaining: null, freeze_start: null, freeze_end: null } });
+    res.json({ profile: result.rows[0] });
   } catch (err) { handleDbError(res, err, 503); }
 });
 

@@ -11,7 +11,7 @@ INSERT INTO public.members (member_id, full_name, membership_status, membership_
 VALUES
   ('M-MV1', 'Demo Active 3/8',   'Active',    (now() AT TIME ZONE 'Asia/Almaty')::date - 10, (now() AT TIME ZONE 'Asia/Almaty')::date + 17, 8),
   ('M-MV2', 'Demo Expired',      'Active',    (now() AT TIME ZONE 'Asia/Almaty')::date - 35, (now() AT TIME ZONE 'Asia/Almaty')::date - 5,  8),
-  ('M-MV3', 'Demo No Membership','Suspended', NULL,                                          NULL,                                          0)
+  ('M-MV3', 'Demo No Membership','Suspended', NULL,                                          (now() AT TIME ZONE 'Asia/Almaty')::date - 1,  0)
 ON CONFLICT DO NOTHING;
 
 -- 3 past attended sessions + 1 future confirmed session for M-MV1
