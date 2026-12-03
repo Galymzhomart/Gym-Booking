@@ -64,6 +64,51 @@ const translations = {
     goToLogin:"Go to sign in", requestNewLink:"Request a new link", resetChecking:"Checking the link…", trainingSpace:"YOUR TRAINING SPACE", twofaExpired:"The verification step expired. Sign in again.", twofaFormat:"Enter a six-digit code.", twofaLocked:"Too many attempts. Wait five minutes and sign in again.", twofaNotEnrolled:"Two-factor authentication is not set up for this account.", twofaInvalid:"Incorrect code. Try again.", resetEmailFormat:"Enter a valid e-mail address.", resetRateLimited:"Too many requests. Try again later.", resetInvalid:"The link is not valid. Request a new one.", resetExpired:"The link has expired. Request a new one.", resetUsed:"This link has already been used. Request a new one if needed.", passwordWeak:"The password must have at least 8 characters, including letters and digits.", passwordSame:"The new password must differ from the old one.", claimNotFound:"Booking not found or it does not belong to you.", claimNotConfirmed:"A request cannot be made for this booking: its status has changed.", claimNotStarted:"The session has not started yet.", claimExpired:"The time to file a request has passed (24 hours after the session ended).", claimExists:"A request for this booking has already been sent.", claimAlreadyReviewed:"This request has already been reviewed.", claimBookingChanged:"The booking status has changed, the request cannot be confirmed.", claimBadDecision:"Unknown decision.", claimPendingBlocksAttendance:"This booking has a trainer-absence request. Review it first.", replacementNotConfirmed:"The request must be confirmed before choosing a replacement.", replacementUsed:"The replacement for this request has already been used."
   }
 };
+const registrationCopy = {
+  kk: ["Тіркелу", "7 күндік тегін сынақ абонементі.", "Аты-жөні", "Жалғастыру", "Акаунт ашу",
+    "Логин 3–50 таңбадан (латын әріптері, сандар, нүкте, сызықша немесе астын сызу), құпиясөз кемінде 10 таңбадан тұруы керек.",
+    "Google Authenticator қолданбасында кілтті қолмен енгізіп, уақытқа негізделген түрін таңдаңыз.",
+    "Қолданбадағы код", "Деректерді тексеріңіз. Құпиясөз 72 байттан аспауы керек.",
+    "Код дұрыс емес. Қолданбадағы жаңа кодты енгізіңіз.", "Баптау мерзімі аяқталды. Қайта жалғастырыңыз.",
+    "Бұл логин бос емес.", "Сынақ мерзімінің соңғы күні", "Ұзарту үшін қабылдау бөліміне хабарласыңыз.", "Тіркелу сәтсіз аяқталды."],
+  ru: ["Зарегистрироваться", "7 дней бесплатного пробного абонемента.", "Имя и фамилия", "Продолжить", "Создать аккаунт",
+    "Логин — 3–50 символов: латинские буквы, цифры, точка, дефис или подчёркивание. Пароль — от 10 символов.",
+    "В Google Authenticator добавьте ключ вручную и выберите тип «По времени».",
+    "Код из приложения", "Проверьте поля. Пароль должен занимать не более 72 байт.",
+    "Код неверный. Введите новый код из приложения.", "Время настройки истекло. Нажмите «Продолжить» ещё раз.",
+    "Этот логин уже занят.", "Последний день пробного абонемента", "За продлением обратитесь на ресепшен.", "Не удалось завершить регистрацию."],
+  en: ["Create an account", "Free 7-day trial membership.", "Full name", "Continue", "Create account",
+    "Use 3–50 letters (A–Z), numbers, periods, hyphens or underscores for your username, and at least 10 characters for your password.",
+    "In Google Authenticator, enter the setup key manually and select Time based.",
+    "Code from the app", "Check your details. The password must be at most 72 bytes.",
+    "Incorrect code. Enter a fresh code from the app.", "Setup expired. Select Continue to start again.",
+    "This username is already taken.", "Last day of your trial", "Contact reception to renew.", "Could not complete registration."]
+};
+const registrationKeys = ["registerTitle", "registerTrial", "registerName", "registerContinue", "registerConfirm",
+  "registerInputHelp", "registerKeyHelp", "registerCode", "registerInput", "registerInvalidCode",
+  "registerExpired", "registerUsername", "trialExpiry", "trialRenew", "registerFailure"];
+for (const [language, copy] of Object.entries(registrationCopy)) {
+  registrationKeys.forEach((key, index) => { translations[language][key] = copy[index]; });
+}
+Object.assign(translations.kk, {
+  registerEmail: "Электрондық пошта",
+  registerEmailHelp: "Құпиясөзді қалпына келтіру сілтемесі осы мекенжайға жіберіледі.",
+  registerEmailInvalid: "Дұрыс электрондық пошта мекенжайын енгізіңіз.",
+  registerEmailTaken: "Бұл электрондық пошта тіркелген."
+});
+Object.assign(translations.ru, {
+  registerEmail: "Электронная почта",
+  registerEmailHelp: "На эту почту придёт ссылка для сброса пароля.",
+  registerEmailInvalid: "Введите корректный адрес электронной почты.",
+  registerEmailTaken: "Эта почта уже привязана к аккаунту."
+});
+Object.assign(translations.en, {
+  registerEmail: "Email",
+  registerEmailHelp: "We will send password reset links to this address.",
+  registerEmailInvalid: "Enter a valid email address.",
+  registerEmailTaken: "This email is already linked to an account."
+});
+let trialExpiry = null;
 let lang = localStorage.getItem("gym-language") || "ru";
 if (!translations[lang]) lang = "ru";
 let currentUser = null;
@@ -104,7 +149,7 @@ function setMsg(el, key, fallback = "", isError = false) {
   if (el.classList.contains("form-message")) el.classList.toggle("error-text", isError);
 }
 function refreshActiveMessages() {
-  ["login-error", "twofa-error", "forgot-message", "reset-message", "notice"].forEach(id => {
+  ["login-error", "twofa-error", "forgot-message", "reset-message", "register-message", "notice"].forEach(id => {
     const el = $(id);
     if (el && !el.classList.contains("hidden") && el.dataset.msgKey) {
       el.textContent = t(el.dataset.msgKey);
@@ -134,6 +179,7 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   refreshActiveMessages();
+  renderTrialExpiry();
   if (currentUser) {
     $("welcome-title").textContent = currentUser.role === "Reception" ? t("receptionTitle") : t("memberTitle");
     $("welcome-copy").textContent = currentUser.role === "Reception" ? t("receptionCopy") : t("memberCopy");
@@ -211,7 +257,8 @@ function time(value) {
 }
 function showApp(user) {
   currentUser = user;
-  ["login-view","forgot-view","reset-view","twofa-view"].forEach(id => $(id).classList.add("hidden"));
+  loadTrialExpiry(user);
+  ["login-view","forgot-view","reset-view","twofa-view","register-view"].forEach(id => $(id).classList.add("hidden"));
   $("app-view").classList.remove("hidden");
   $("user-area").classList.remove("hidden");
   $("user-label").textContent = user.role === "Reception" ? "Reception" : `Member · ${user.memberId}`;
@@ -241,6 +288,7 @@ function showLogin() {
   $("forgot-view").classList.add("hidden");
   $("reset-view").classList.add("hidden");
   $("twofa-view").classList.add("hidden");
+  $("register-view").classList.add("hidden");
   $("user-area").classList.add("hidden");
   $("login-view").classList.remove("hidden");
 }
@@ -453,10 +501,84 @@ function switchTab(tab) {
   if (tab === "available") loadSessions(); else if (tab === "claims") loadClaims(); else loadBookings();
 }
 function showRecovery(view) {
-  ["login-view","forgot-view","reset-view","twofa-view","app-view"].forEach(id => $(id).classList.add("hidden"));
+  ["login-view","forgot-view","reset-view","twofa-view","register-view","app-view"].forEach(id => $(id).classList.add("hidden"));
   $(view).classList.remove("hidden");
   $("user-area").classList.add("hidden");
 }
+function renderTrialExpiry() {
+  const element = $("trial-expiry");
+  element.classList.toggle("hidden", !currentUser || !trialExpiry);
+  element.textContent = trialExpiry ? `${t("trialExpiry")}: ${onlyDate(trialExpiry)}. ${t("trialRenew")}` : "";
+}
+
+async function loadTrialExpiry(user) {
+  trialExpiry = null;
+  renderTrialExpiry();
+  if (user.role !== "Member") return;
+  try {
+    const result = await api("/api/membership/trial");
+    if (currentUser !== user) return;
+    trialExpiry = result.expiry;
+    renderTrialExpiry();
+  } catch {
+    // The registration summary is independent of the booking screens.
+  }
+}
+
+const registrationForm = $("register-form");
+function setRegistrationSetup(key = "") {
+  $("register-key").textContent = key;
+  $("register-setup").classList.toggle("hidden", !key);
+  registrationForm.elements.username.readOnly = !!key;
+  registrationForm.elements.code.required = !!key;
+  registrationForm.elements.code.value = "";
+  const caption = $("register-submit");
+  caption.dataset.i18n = key ? "registerConfirm" : "registerContinue";
+  caption.textContent = t(caption.dataset.i18n);
+}
+$("register-link").addEventListener("click", () => {
+  registrationForm.reset();
+  setRegistrationSetup();
+  setMsg($("register-message"), "");
+  showRecovery("register-view");
+  registrationForm.elements.fullName.focus();
+});
+$("register-back").addEventListener("click", () => {
+  registrationForm.reset();
+  setRegistrationSetup();
+  showLogin();
+});
+registrationForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = registrationForm.querySelector('[type="submit"]');
+  if (button.disabled) return;
+  const back = $("register-back");
+  const data = Object.fromEntries(new FormData(registrationForm));
+  const confirming = registrationForm.elements.code.required;
+  button.disabled = back.disabled = true;
+  setMsg($("register-message"), "");
+  try {
+    const result = await api(confirming ? "/api/register/confirm" : "/api/register/start", {
+      method: "POST", body: JSON.stringify(confirming ? data : { username: data.username })
+    });
+    if (confirming) {
+      registrationForm.reset();
+      setRegistrationSetup();
+      showApp(result.user);
+    } else {
+      setRegistrationSetup(result.key);
+      registrationForm.elements.code.focus();
+    }
+  } catch (err) {
+    const keys = { REG_INPUT: "registerInput", REG_CODE: "registerInvalidCode",
+      REG_EXPIRED: "registerExpired", REG_USERNAME: "registerUsername",
+      REG_EMAIL_INVALID: "registerEmailInvalid", REG_EMAIL_TAKEN: "registerEmailTaken" };
+    if (err.code === "REG_EXPIRED" || err.code === "REG_USERNAME") setRegistrationSetup();
+    setMsg($("register-message"), keys[err.code] || "registerFailure", "", true);
+  } finally {
+    button.disabled = back.disabled = false;
+  }
+});
 $("forgot-password-link").addEventListener("click", () => { showRecovery("forgot-view"); $("forgot-message").textContent = ""; });
 $("forgot-back").addEventListener("click", () => showLogin());
 $("forgot-form").addEventListener("submit", async e => {
