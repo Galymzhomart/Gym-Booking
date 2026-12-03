@@ -11,6 +11,7 @@ const { passwordRoutes } = require("./password_routes");
 const { resetMessages } = require("./reset_messages");
 const { createMailer } = require("./mailer");
 const { claimRoutes } = require("./claim_routes");
+const { membershipSummaryRoutes } = require("./membership_summary_routes");
 const { claimMessages } = require("./claim_messages");
 
 const app = express();
@@ -342,6 +343,7 @@ app.post("/api/bookings/:id/attendance", requireRole("Reception"), async (req, r
   } catch (err) { handleDbError(res, err); }
 });
 
+app.use("/api", membershipSummaryRoutes(pool, { requireRole, handleDbError }));
 app.use("/api", claimRoutes(pool, { message, requireRole, handleDbError }));
 
 app.get("/api/health", async (_req, res) => {
