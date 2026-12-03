@@ -12,6 +12,7 @@ const { passwordRoutes } = require("./password_routes");
 const { resetMessages } = require("./reset_messages");
 const { createMailer } = require("./mailer");
 const { claimRoutes } = require("./claim_routes");
+const { membershipSummaryRoutes } = require("./membership_summary_routes");
 const { claimMessages } = require("./claim_messages");
 const { freezeRoutes } = require("./freeze_routes");
 const { freezeMessages } = require("./freeze_messages");
@@ -354,6 +355,7 @@ app.post("/api/bookings/:id/attendance", requireRole("Reception"), async (req, r
   } catch (err) { handleDbError(res, err); }
 });
 
+app.use("/api", membershipSummaryRoutes(pool, { requireRole, handleDbError }));
 app.use("/api", claimRoutes(pool, { message, requireRole, handleDbError }));
 app.use("/api", freezeRoutes(pool, { message, requireRole, handleDbError }));
 
