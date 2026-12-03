@@ -17,7 +17,7 @@
           <option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option>
         </select>
         <div id="user-area" class="user-area hidden">
-          <span id="user-label" class="user-label"></span>
+          <button id="profile-open" class="profile-trigger button button-ghost" type="button"><span id="profile-avatar">ME</span><span data-i18n="profile">Профиль</span></button>
           <button id="logout-btn" class="button button-ghost" data-i18n="logout">Выйти</button>
         </div>
       </div>
@@ -96,7 +96,7 @@
       </section>
       <section id="available-panel">
         <div id="replace-banner" class="replace-banner hidden" role="status"><span id="replace-text"></span><button id="replace-cancel" class="button button-ghost" type="button" data-i18n="replacementCancelMode">Отменить выбор замены</button></div>
-        <div class="section-heading"><div><h2 data-i18n="chooseTraining">Выбери тренировку</h2><p data-i18n="futureSessions">Показываются будущие занятия активных тренеров.</p></div><div class="schedule-actions"><label class="filter-label"><input id="only-available" type="checkbox"> <span data-i18n="onlyAvailableToMe">Только доступные мне</span></label><button id="refresh-sessions" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div></div>
+        <div class="section-heading"><div><h2 data-i18n="chooseTraining">Выбери тренировку</h2><p data-i18n="futureSessions">Показываются будущие занятия активных тренеров.</p></div><div class="schedule-actions"><label class="trainer-search"><span data-i18n="searchTrainer">Поиск тренера</span><input id="trainer-search" type="search" placeholder="Имя тренера"></label><label class="filter-label"><input id="only-available" type="checkbox"> <span data-i18n="onlyAvailableToMe">Только доступные мне</span></label><button id="refresh-sessions" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div></div>
         <div id="sessions-list" class="cards-grid"></div>
       </section>
       <section id="bookings-panel" class="hidden">
@@ -107,6 +107,14 @@
         <div class="section-heading"><div><h2 data-i18n="claimsHeading">Обращения о неявке тренера</h2><p data-i18n="claimsHint">Подтвердите неявку, и клиент получит одну замену.</p></div><button id="refresh-claims" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div>
         <div id="claims-list" class="booking-list"></div>
       </section>
+    </section>
+    <section id="profile-panel" class="profile-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <div class="profile-card panel">
+        <div class="profile-head"><div><p class="eyebrow" data-i18n="profileLabel">ЛИЧНЫЙ КАБИНЕТ</p><h2 id="profile-title" data-i18n="profile">Профиль</h2></div><button id="profile-close" class="button button-ghost" type="button" aria-label="Close">×</button></div>
+        <div class="profile-person"><div id="profile-initials" class="profile-initials">ME</div><div><h3 id="profile-name">—</h3><p id="profile-email">—</p></div></div>
+        <div class="membership-card"><div class="membership-title"><h3 data-i18n="membership">Абонемент</h3><span id="membership-status" class="membership-badge">—</span></div><div class="membership-details"><div><span data-i18n="membershipEnd">Дата окончания</span><strong id="membership-expiry">—</strong></div><div><span data-i18n="daysLeft">Осталось дней</span><strong id="membership-days">—</strong></div><div><span data-i18n="visitsLeft">Осталось посещений</span><strong id="membership-visits">—</strong></div></div><p id="membership-freeze" class="freeze-note hidden"></p></div>
+        <button id="profile-logout" class="button button-ghost full" type="button" data-i18n="logout">Выйти</button>
+      </div>
     </section>
     <footer>GYM BOOKING SYSTEM <span>·</span> PostgreSQL</footer>
   </main>

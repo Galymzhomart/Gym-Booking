@@ -190,6 +190,19 @@ app.use("/api", twofaRoutes(pool, isProduction, message));
 const mailer = createMailer();
 app.use("/api", passwordRoutes(pool, message, mailer));
 
+app.get("/api/profile", requireRole("Member"), async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT full_name, membership_status, membership_expiry
+      FROM public.members WHERE member_id = $1
+    `, [req.session.user.memberId]);
+    if (!result.rows.length) return res.status(404).json({ error: message(req, "notFound") });
+    const row = result.rows[0];
+    res.json({ profile: { ...row, email: null, visits_remaining: null, freeze_start: null, freeze_end: null } });
+  } catch (err) { handleDbError(res, err, 503); }
+});
+
+
 app.get("/api/me", (req, res) => {
   const p = req.session.pending2fa;
   res.json({ user: req.session.user || null, pending: !req.session.user && !!p && Date.now() < p.expiresAt });
