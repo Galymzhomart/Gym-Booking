@@ -1,222 +1,51 @@
-# Gym Booking System — Week 12
+# Gym Booking System
 
-Интегрированная сборка от 19 ноября 2026 года.
-
-Приложение для бронирования индивидуальных тренировок. Стек: Node.js, Express и PostgreSQL. Интерфейс доступен на казахском, русском и английском языках.
-
-## 1. Возможности
-
-- Вход с двухфакторной аутентификацией TOTP.
-- Просмотр расписания и фильтр доступных тренировок.
-- Создание и отмена бронирований с сохранением истории.
-- Проверка срока действия абонемента.
-- Запрет повторного бронирования занятого слота и пересечений тренировок участника.
-- Кабинет ресепшена с отметками посещения и неявки.
-- Поиск ближайшей подходящей тренировки.
-- Недельный прогресс по посещённым тренировкам.
-- Восстановление пароля через одноразовую ссылку, письмо отправляется на email аккаунта (Gmail/SMTP).
-- Кнопка «Тренер не пришёл»: обращение клиента, решение ресепшена, одна замена тренировки.
-- Заморозка абонемента: период, новая дата окончания, запрет записи на замороженные дни (`docs/FREEZE_Ruslan.md`).
-- Переключение языка интерфейса.
-
-## 2. Восстановление базы
-
-Сборка и восстановление резервной копии проверены на PostgreSQL 17.
-
-1. Создай в pgAdmin пустую базу `gym_booking_integration`.
-2. Нажми по ней правой кнопкой → **Restore**.
-3. Выбери формат **Custom or tar** и файл `gym_booking_week12_team.backup`, переданный вместе со сборкой.
-4. Выполни восстановление.
-
-Этот бэкап уже содержит интегрированную схему, функции и демонстрационные данные. Повторно запускать начальные миграции и seed-скрипты для него не требуется.
-
-Проверенное содержимое копии:
-
-| Данные | Количество |
-|---|---:|
-| Занятия | 120 |
-| Бронирования | 35 |
-| Записи TOTP | 0 |
-| Сессии входа | 0 |
-| Токены сброса пароля | 0 |
-
-Данные таблиц `public.app_user_totp`, `public.app_sessions` и `public.app_password_resets` исключены из командной копии. Структура этих таблиц сохранена.
-
-На новом сервере перед восстановлением подготовь роль `gym_app`, если она указана в правах резервной копии. Используй собственный пароль и проверь права подключения к восстановленной базе.
-
-Пароль роли PostgreSQL действует на весь сервер: его изменение затронет другие приложения, использующие эту роль.
-
-## 3. Настройка приложения
-
-В папке с `package.json` создай `.env` на основе `.env.example`.
-
-Для Windows CMD:
-
-```bat
-copy .env.example .env
-notepad .env
-```
-
-Укажи параметры своего PostgreSQL:
-
-- `DB_HOST` — адрес сервера.
-- `DB_PORT` — порт PostgreSQL, обычно `5432`.
-- `DB_NAME` — `gym_booking_integration`.
-- `DB_USER` — `gym_app`.
-- `DB_PASSWORD` — собственный пароль роли.
-- `SESSION_SECRET` — собственная случайная строка.
-
-Для создания секрета:
-
-```bat
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
-
-Добавь настройки восстановления пароля:
-
-```dotenv
-APP_BASE_URL=http://localhost:3000
-RESET_TTL_MINUTES=30
-MAIL_MODE=outbox
-MAIL_FROM="Gym Booking <no-reply@gym.test>"
-```
-
-В режиме `outbox` письма сохраняются локально, без отправки через SMTP.
-
-Файл `.env` не публикуется в репозитории.
-
-## 4. Запуск
-
-Установи Node.js и npm. В папке проекта выполни:
-
-```bat
-npm ci
-npm start
-```
-
-Проверка подключения:
-
-http://localhost:3000/api/health
-
-Ожидается `ok: true`, база `gym_booking_integration` и пользователь `gym_app`.
-
-Приложение:
-
-http://localhost:3000
-
-## 5. Демо-аккаунты и 2FA
-
-Для проверки основных ролей используются:
-
-| Логин | Роль |
+| Course information | Details |
 |---|---|
-| `ayan` | Участник |
-| `reception1` | Ресепшен |
+| Lecture | Thursday, 16:00–19:00 |
+| Group | Gym Booking System (IS 16–19 section) |
+| Team | 5 |
+| Project | Gym Booking System |
 
-Пароли согласовываются внутри команды. В интегрированной базе пароль участника изменялся при проверке восстановления пароля, поэтому старые пароли из предыдущей сборки могут не подходить.
+| Student ID | GitHub username | My contribution |
+|---|---|---|
+| 24B031704 | Galymzhomart | Requirements, client registration, seven-day trial and integration |
+| 24B031807 | zinatovruslan | Architecture, security and membership freeze |
+| 24B032094 | Shokxn | Database and remaining membership days and visits |
+| 24B031582 | abdissamet | Client profile, trainer search and localization |
+| 24B031046 | temirlan-islam | Integration QA, retesting and fixes |
 
-После восстановления командной копии настрой TOTP локально с помощью `database/migrations/enroll_2fa.sql`. Перед выполнением ознакомься с содержимым скрипта: повторный запуск может заменить существующие ключи.
+## What the system does
 
-Добавь полученные ключи в Google Authenticator или другое совместимое приложение, выбрав тип «по времени».
+Gym members register, enroll in authenticator-based 2FA, and book individual training sessions. They can cancel bookings, view their membership balance and freeze eligible memberships. Reception staff record attendance and handle trainer-absence claims. The browser interface uses an Express API backed by PostgreSQL.
 
-Ключи, QR-коды и действующие коды 2FA не публикуются.
+| Demo component | Status | What to show |
+|---|---|---|
+| 5+ functions | Implemented | Registration and trial, 2FA, booking and cancellation, password reset, membership freeze, remaining visits and days |
+| Multilingual interface | Implemented | Switch between Kazakh, Russian and English |
+| Search | Implemented | Filter sessions by trainer |
+| Admin panel | Implemented as a reception workspace | Record attendance and review trainer-absence claims |
 
-## 6. Восстановление пароля
+## Run the Week 14 build locally
 
-Для участника `ayan` используется демонстрационный адрес:
+1. Clone the repository and use `main`. Install Node.js 20+ and PostgreSQL 17.
+2. Obtain the Week 13 demo backup `gym_booking_week13_ready_SAFE.backup` from the team and restore it into an empty local PostgreSQL database. Create the local `gym_app` role if needed by the backup.
+3. Apply these SQL files from [database/migrations](database/migrations) in order as the local database administrator.
+   1. `06_client_registration.sql`
+   2. `06_membership_freeze.sql`
+   3. `permissions_membership_freeze.sql`
+   4. `07_membership_visits.sql`
+   5. `permissions_membership_visits.sql`
+   6. `08_week14_integration_fixes.sql`
+4. Copy `.env.example` to `.env`, enter local database settings and a unique session secret, and use `MAIL_MODE=outbox` for local password-reset testing. Keep `.env` private.
+5. Run `npm ci` and `npm start`, then open <http://localhost:3000>. If demo session dates have expired, review and run [prepare_demo_snapshot.sql](database/seeds/prepare_demo_snapshot.sql) on the local demo database.
 
-```text
-ayan@gym.test
-```
+## Project material
 
-1. На странице входа выбери восстановление пароля.
-2. Введи демонстрационный адрес.
-3. Открой локальную папку `outbox`.
-4. Найди ссылку в письме `.eml` или файле `latest-reset-link.txt`.
-5. Перейди по ссылке и установи новый пароль.
-6. Войди с новым паролем и кодом 2FA.
-
-Ссылка одноразовая и имеет ограниченный срок действия. Папка `outbox` не публикуется.
-
-### Реальная отправка писем
-
-Настройка Gmail, проверка с телефона и порядок SQL-файлов описаны в `docs/ЗАПУСК_Руслан.md`. Переменные — в `.env.example`. Режим `outbox` остаётся для локальных тестов.
-
-## 6а. «Тренер не пришёл» и замена
-
-1. Когда занятие началось, в брони клиента появляется кнопка «Тренер не пришёл». После нажатия статус: «Обращение отправлено». Подать можно не позже 24 часов после конца занятия.
-2. У ресепшена вкладка «Обращения»: клиент, тренер, занятие. Пока обращение не рассмотрено, посещаемость по этой брони отметить нельзя.
-3. «Подтвердить неявку»: бронь получает статус `Trainer-absent` («Неявка тренера»). Это не пропуск клиента и не посещение, недельный прогресс не меняется. «Отклонить»: бронь остаётся как была, ресепшен отмечает посещаемость обычным образом.
-4. После подтверждения у клиента кнопка «Выбрать тренировку на замену». Одно подтверждённое обращение даёт одну замену. Если выбранное место уже заняли, право не тратится, можно выбрать другое занятие.
-
-Правила работают в PostgreSQL (`05_trainer_absence.sql`, функции `app_claim_*`). Роль `gym_app` не может записывать в таблицу обращений напрямую, а статус `Trainer-absent` база принимает только при подтверждённом обращении.
-
-## 7. Проверенные сценарии
-
-В локальной интегрированной сборке вручную проверены:
-
-- Восстановление пароля и вход с новым паролем и 2FA.
-- Поиск ближайшего подходящего занятия с пропуском конфликтующего времени.
-- Отметка посещения через кабинет ресепшена.
-- Изменение недельного прогресса с 2/4 до 3/4.
-- Перевод показателя прогресса при переключении языка.
-- Отображение названий месяцев на казахском языке.
-- Исключение пересекающихся занятий из фильтра доступных тренировок.
-- Создание командной резервной копии и её восстановление в отдельную базу.
-
-Полный независимый прогон 20 сценариев выполняет Темирлан. Его результаты фиксируются в `qa/test_results.csv`. Перечисленные ручные проверки не заменяют полный прогон.
-
-## 8. Особенности демонстрационных данных
-
-Данные отражают состояние проверки от 19 ноября 2026 года:
-
-- Бронь `B-2010` уже отмечена как посещённая.
-- Занятие `S-N03` уже забронировано при проверке поиска ближайшей тренировки.
-- Для участника `M-101` недельный прогресс на момент проверки составлял 3/4.
-
-Доступность занятий и недельный прогресс зависят от текущей даты и последующих действий. Не запускай демонстрационные seed-скрипты повторно без проверки их содержимого.
-
-Для независимых тестов используй отдельную восстановленную базу.
-
-## 9. Проверка резервной копии
-
-Командная копия успешно восстановлена в базу `gym_booking_restore_check` на PostgreSQL 17.
-
-Для проверки содержимого выполни:
-
-```sql
-SELECT
-    current_database() AS database_name,
-    (SELECT COUNT(*) FROM public.sessions) AS sessions,
-    (SELECT COUNT(*) FROM public.bookings) AS bookings,
-    (SELECT COUNT(*) FROM public.app_user_totp) AS totp_rows,
-    (SELECT COUNT(*) FROM public.app_sessions) AS login_sessions,
-    (SELECT COUNT(*) FROM public.app_password_resets) AS reset_tokens;
-```
-
-Полученный при проверке результат: 120 занятий, 35 бронирований и по 0 записей в трёх исключённых таблицах.
-
-## 10. Команда
-
-| Участник | Ответственность |
-|---|---|
-| Bekmuratov Galymzhomart | Анализ требований, координация и сборка интегрированной версии |
-| Zinatov Ruslan | Архитектура, безопасность, 2FA и восстановление пароля |
-| Islam Temirlan | Тестирование, аналитика и независимый прогон |
-| Ualikhan Shokan | База данных, SQL-функции и демонстрационные данные |
-| Abdissamet Yernur | Приложение и интерфейс |
-
-## 11. Файлы для публикации
-
-В репозитории хранятся исходный код, SQL-скрипты, документация и материалы тестирования.
-
-Не публикуются:
-
-- `.env` с реальными настройками;
-- `node_modules`;
-- `outbox`;
-- локальные резервные копии с секретами;
-- ключи и QR-коды 2FA;
-- действующие ссылки восстановления пароля.
-
-Перед публикацией скриншотов из `evidence` проверь отсутствие секретов и персональных данных.
+- [Aim, objectives, competitor analysis and SWOT](docs/project_analysis.md)
+- [Use-case diagram](docs/use-case.png)
+- [ER diagram](docs/er-diagram.png)
+- [Architecture](docs/architecture.png)
+- [Application server](server.js), [browser interface](public/) and [demo seed scripts](database/seeds/)
+- [AI usage](AI_USAGE.md)
+- [Week 14 integration and QA fix](https://github.com/Galymzhomart/Gym-Booking/pull/6)
