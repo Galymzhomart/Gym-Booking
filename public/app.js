@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const translations = {
   kk: {
-    language:"Тіл", logout:"Шығу", heroEyebrow:"ЖЕКЕ ЖАТТЫҒУЛАР · ЖАЗЫЛУ", heroTitle:"Сенің жаттығуың.<br><span>Сенің уақытың.</span>",
+    language:"Тіл", logout:"Шығу", profile:"Профиль", profileLabel:"ЖЕКЕ КАБИНЕТ", membership:"Абонемент", membershipEnd:"Аяқталу күні", daysLeft:"Қалған күн", visitsLeft:"Қалған жаттығулар", searchTrainer:"Жаттықтырушыны іздеу", trainerSearchPlaceholder:"Жаттықтырушы аты", noSearchResults:"Ештеңе табылмады", activeMembership:"Белсенді", expiredMembership:"Мерзімі аяқталған", frozenMembership:"Мұздатылған", noMembership:"Белсенді абонемент жоқ", heroEyebrow:"ЖЕКЕ ЖАТТЫҒУЛАР · ЖАЗЫЛУ", heroTitle:"Сенің жаттығуың.<br><span>Сенің уақытың.</span>",
     heroCopy:"Бос жаттығуды таңдап, жазылып, жаттығуларыңды бір жерден басқар.", point1:"01 / Уақытты таңда", point2:"02 / Жазылуды раста", point3:"03 / Жаттығуға кел",
     welcomeBack:"ҚАЙТА ҚОШ КЕЛДІҢІЗ", loginTitle:"Жүйеге кіру", username:"Логин", password:"Құпиясөз", usernamePlaceholder:"Логинді енгізіңіз", passwordPlaceholder:"Құпиясөзді енгізіңіз",
     login:"Кіру", forgotPassword:"Құпиясөзді ұмыттыңыз ба?", accountRecovery:"АККАУНТТЫ ҚАЛПЫНА КЕЛТІРУ", forgotTitle:"Құпиясөзді қалпына келтіру", forgotCopy:"Аккаунтыңызға тіркелген email мекенжайын енгізіңіз. Қалпына келтіру сілтемесін жібереміз.", sendResetLink:"Сілтемені жіберу", newPasswordTitle:"Жаңа құпиясөз", newPasswordCopy:"Аккаунтыңызға жаңа құпиясөз орнатыңыз.", newPassword:"Жаңа құпиясөз", confirmPassword:"Құпиясөзді қайталаңыз", savePassword:"Құпиясөзді сақтау", myProgress:"МЕНІҢ ПРОГРЕСІМ", weeklyProgress:"Апталық прогресс", onlyAvailableToMe:"Маған қолжетімділері ғана", statusFree:"Бос", statusOccupied:"Бос емес", statusUnavailable:"Қолжетімсіз", findNearest:"Ең жақын жаттығуды табу", nearestFound:"Ұсынылған ең жақын уақыт", noNearest:"Сәйкес келетін жаттығу табылмады.", confirmNearest:"Осы уақытқа жазылуды растайсыз ба?", passwordMismatch:"Құпиясөздер сәйкес келмейді.", resetLinkSent:"Егер бұл email тіркелген болса, қалпына келтіру сілтемесі жіберілді.", demoNote:"Демо тіркелгілер мен құпиясөздер demo_seed.sql орындалғаннан кейін README файлында көрсетілген.",
@@ -19,10 +19,16 @@ const translations = {
     chooseReplacement:"Ауыстыру жаттығуын таңдау", replacementMode:"Жазылу {id} үшін ауыстыру таңдалуда. Бос жаттығуды таңдаңыз.", replacementCancelMode:"Таңдауды болдырмау", bookReplacement:"Ауыстыру ретінде таңдау →", replacementDone:"Ауыстыру: жазылу {id}", replacementConfirm:"Бұл жаттығуды ауыстыру ретінде брондайсыз ба?",
     claimsTab:"Өтініштер", claimsHeading:"Жаттықтырушының келмегені туралы өтініштер", claimsHint:"Келмегенін растаңыз — клиентке бір ауыстыру беріледі.", claimConfirmBtn:"Келмегенін растау", claimRejectBtn:"Қабылдамау", claimsEmpty:"Өтініштер әзірге жоқ.", loadingClaims:"Өтініштер жүктелуде…",
     claimAwaiting:"Шешім күтуде", claimStatusConfirmed:"Келмегені расталды", claimStatusRejected:"Қабылданбады", claimReplacementUsed:"Ауыстыру таңдалды", claimReplacementWaiting:"Ауыстыру таңдалмаған", claimConfirmAsk:"Жаттықтырушының келмегенін растайсыз ба?", claimRejectAsk:"Өтінішті қабылдамайсыз ба?", claimClient:"Клиент", claimSubmitted:"Жіберілді", claimPendingNote:"Өтінішті қарағанға дейін қатысуды белгілеуге болмайды.",
-    goToLogin:"Кіру бетіне өту", requestNewLink:"Жаңа сілтеме сұрау", resetChecking:"Сілтеме тексерілуде…", trainingSpace:"СЕНІҢ ЖАТТЫҒУ КЕҢІСТІГІҢ", twofaExpired:"Код енгізу уақыты аяқталды. Қайта кіріңіз.", twofaFormat:"Код 6 цифрдан тұрады.", twofaLocked:"Әрекет тым көп. 5 минуттан кейін қайта кіріңіз.", twofaNotEnrolled:"Бұл аккаунтта екі факторлы қорғау қосылмаған.", twofaInvalid:"Код қате. Қайта енгізіңіз.", resetEmailFormat:"Дұрыс email енгізіңіз.", resetRateLimited:"Сұрау тым көп. Кейінірек қайталап көріңіз.", resetInvalid:"Сілтеме жарамсыз. Жаңа сілтеме сұраңыз.", resetExpired:"Сілтеменің мерзімі аяқталды. Жаңа сілтеме сұраңыз.", resetUsed:"Бұл сілтеме бұрын қолданылған. Қажет болса, жаңа сілтеме сұраңыз.", passwordWeak:"Құпиясөз кемінде 8 таңбадан тұруы, әріп пен цифр қамтуы керек.", passwordSame:"Жаңа құпиясөз ескісінен өзгеше болуы керек.", claimNotFound:"Жазылу табылмады немесе ол сізге тиесілі емес.", claimNotConfirmed:"Бұл жазылуға өтініш беруге болмайды: күйі өзгерген.", claimNotStarted:"Жаттығу әлі басталған жоқ.", claimExpired:"Өтініш беру мерзімі өтті (жаттығу аяқталғаннан кейін 24 сағат).", claimExists:"Бұл жазылу бойынша өтініш бұрыннан жіберілген.", claimAlreadyReviewed:"Бұл өтініш бұрын қаралған.", claimBookingChanged:"Жазылу күйі өзгерген, өтінішті растау мүмкін емес.", claimBadDecision:"Белгісіз шешім.", claimPendingBlocksAttendance:"Бұл жазылу бойынша тренердің келмегені туралы өтініш бар. Алдымен оны қараңыз.", replacementNotConfirmed:"Ауыстыру үшін өтініш расталуы керек.", replacementUsed:"Бұл өтініш бойынша ауыстыру құқығы пайдаланылған."
+    goToLogin:"Кіру бетіне өту", requestNewLink:"Жаңа сілтеме сұрау", resetChecking:"Сілтеме тексерілуде…", trainingSpace:"СЕНІҢ ЖАТТЫҒУ КЕҢІСТІГІҢ", twofaExpired:"Код енгізу уақыты аяқталды. Қайта кіріңіз.", twofaFormat:"Код 6 цифрдан тұрады.", twofaLocked:"Әрекет тым көп. 5 минуттан кейін қайта кіріңіз.", twofaNotEnrolled:"Бұл аккаунтта екі факторлы қорғау қосылмаған.", twofaInvalid:"Код қате. Қайта енгізіңіз.", resetEmailFormat:"Дұрыс email енгізіңіз.", resetRateLimited:"Сұрау тым көп. Кейінірек қайталап көріңіз.", resetInvalid:"Сілтеме жарамсыз. Жаңа сілтеме сұраңыз.", resetExpired:"Сілтеменің мерзімі аяқталды. Жаңа сілтеме сұраңыз.", resetUsed:"Бұл сілтеме бұрын қолданылған. Қажет болса, жаңа сілтеме сұраңыз.", passwordWeak:"Құпиясөз кемінде 8 таңбадан тұруы, әріп пен цифр қамтуы керек.", passwordSame:"Жаңа құпиясөз ескісінен өзгеше болуы керек.", claimNotFound:"Жазылу табылмады немесе ол сізге тиесілі емес.", claimNotConfirmed:"Бұл жазылуға өтініш беруге болмайды: күйі өзгерген.", claimNotStarted:"Жаттығу әлі басталған жоқ.", claimExpired:"Өтініш беру мерзімі өтті (жаттығу аяқталғаннан кейін 24 сағат).", claimExists:"Бұл жазылу бойынша өтініш бұрыннан жіберілген.", claimAlreadyReviewed:"Бұл өтініш бұрын қаралған.", claimBookingChanged:"Жазылу күйі өзгерген, өтінішті растау мүмкін емес.", claimBadDecision:"Белгісіз шешім.", claimPendingBlocksAttendance:"Бұл жазылу бойынша тренердің келмегені туралы өтініш бар. Алдымен оны қараңыз.", replacementNotConfirmed:"Ауыстыру үшін өтініш расталуы керек.", replacementUsed:"Бұл өтініш бойынша ауыстыру құқығы пайдаланылған.",
+    membershipEyebrow:"АБОНЕМЕНТ", membershipTitle:"Менің абонементім", membershipUntil:"Жарамды: {date} дейін", membershipStateActive:"Белсенді", membershipStateFrozen:"Қатырылған", membershipStateExpired:"Мерзімі өткен", membershipStateNone:"Белсенді абонемент жоқ",
+    membershipExpiredText:"Абонементтің мерзімі аяқталды ({date}).", membershipNoneText:"Белсенді абонемент жоқ. Жазылу үшін абонемент қажет.",
+    freezeBtn:"Қатыру", freezeStart:"Қатыру басталуы", freezeEnd:"Қатыру аяқталуы (қоса алғанда)", freezeConfirmBtn:"Қатыруды растау", freezeCancelBtn:"Бас тарту", freezeDone:"Абонемент қатырылды. Жаңа аяқталу күні: {date}", freezeNeedDates:"Екі күнді де таңдаңыз.",
+    freezeDays:"{n} күн", freezePreview:"Қатыру кезеңі: {from} – {to} ({days}).\nАбонементтің жаңа аяқталу күні: {expiry}\nҚатырылсын ба?",
+    freezeCurrent:"Қатыру жүріп жатыр: {from} – {to}", freezeUpcoming:"Қатыру жоспарланған: {from} – {to}", freezeConflictsTitle:"Алдымен осы жазылулардан бас тартыңыз:",
+    statusFrozen:"Абонемент қатырылған", frozenReason:"Бұл күні абонемент қатырылған."
   },
   ru: {
-    language:"Язык", logout:"Выйти", heroEyebrow:"PERSONAL TRAINING · BOOKING", heroTitle:"Твоя тренировка.<br><span>Твоё время.</span>",
+    language:"Язык", logout:"Выйти", profile:"Профиль", profileLabel:"ЛИЧНЫЙ КАБИНЕТ", membership:"Абонемент", membershipEnd:"Дата окончания", daysLeft:"Осталось дней", visitsLeft:"Осталось посещений", searchTrainer:"Поиск тренера", trainerSearchPlaceholder:"Имя тренера", noSearchResults:"Ничего не найдено", activeMembership:"Активен", expiredMembership:"Истёк", frozenMembership:"Заморожен", noMembership:"Нет активного абонемента", heroEyebrow:"PERSONAL TRAINING · BOOKING", heroTitle:"Твоя тренировка.<br><span>Твоё время.</span>",
     heroCopy:"Выбирай свободное занятие, бронируй и управляй своими тренировками в одном месте.", point1:"01 / Выбери время", point2:"02 / Подтверди запись", point3:"03 / Приходи на тренировку",
     welcomeBack:"WELCOME BACK", loginTitle:"Войти в систему", username:"Логин", password:"Пароль", usernamePlaceholder:"Введите логин", passwordPlaceholder:"Введите пароль",
     login:"Войти", forgotPassword:"Забыли пароль?", accountRecovery:"ВОССТАНОВЛЕНИЕ АККАУНТА", forgotTitle:"Восстановление пароля", forgotCopy:"Укажите email, привязанный к аккаунту. Мы отправим ссылку для сброса пароля.", sendResetLink:"Отправить ссылку", newPasswordTitle:"Новый пароль", newPasswordCopy:"Создайте новый пароль для своего аккаунта.", newPassword:"Новый пароль", confirmPassword:"Повторите пароль", savePassword:"Сохранить пароль", myProgress:"МОЙ ПРОГРЕСС", weeklyProgress:"Прогресс за неделю", onlyAvailableToMe:"Только доступные мне", statusFree:"Свободно", statusOccupied:"Занято", statusUnavailable:"Недоступно", findNearest:"Найти ближайшее занятие", nearestFound:"Ближайшее подходящее время", noNearest:"Подходящих занятий не найдено.", confirmNearest:"Подтвердить бронирование на это время?", passwordMismatch:"Пароли не совпадают.", resetLinkSent:"Если этот email зарегистрирован, ссылка для сброса пароля отправлена.", demoNote:"Демо-аккаунты и пароли указаны в README после запуска demo_seed.sql.",
@@ -40,10 +46,16 @@ const translations = {
     chooseReplacement:"Выбрать тренировку на замену", replacementMode:"Выбор замены для брони {id}. Выберите свободное занятие.", replacementCancelMode:"Отменить выбор замены", bookReplacement:"Выбрать на замену →", replacementDone:"Замена: бронь {id}", replacementConfirm:"Забронировать это занятие как замену?",
     claimsTab:"Обращения", claimsHeading:"Обращения о неявке тренера", claimsHint:"Подтвердите неявку, и клиент получит одну замену.", claimConfirmBtn:"Подтвердить неявку", claimRejectBtn:"Отклонить", claimsEmpty:"Обращений пока нет.", loadingClaims:"Загружаем обращения…",
     claimAwaiting:"Ожидает решения", claimStatusConfirmed:"Неявка подтверждена", claimStatusRejected:"Отклонено", claimReplacementUsed:"Замена выбрана", claimReplacementWaiting:"Замена не выбрана", claimConfirmAsk:"Подтвердить неявку тренера?", claimRejectAsk:"Отклонить обращение?", claimClient:"Клиент", claimSubmitted:"Подано", claimPendingNote:"Пока обращение не рассмотрено, посещаемость отметить нельзя.",
-    goToLogin:"Перейти ко входу", requestNewLink:"Запросить новую ссылку", resetChecking:"Проверяем ссылку…", trainingSpace:"ТВОЁ ПРОСТРАНСТВО ТРЕНИРОВОК", twofaExpired:"Время ввода кода истекло. Войдите заново.", twofaFormat:"Код состоит из 6 цифр.", twofaLocked:"Слишком много попыток. Подождите 5 минут и войдите заново.", twofaNotEnrolled:"Для этого аккаунта не подключена двухфакторная защита.", twofaInvalid:"Неверный код. Попробуйте ещё раз.", resetEmailFormat:"Введите корректный email.", resetRateLimited:"Слишком много запросов. Попробуйте позже.", resetInvalid:"Ссылка недействительна. Запросите новую.", resetExpired:"Срок действия ссылки истёк. Запросите новую.", resetUsed:"Эта ссылка уже использована. При необходимости запросите новую.", passwordWeak:"Пароль должен содержать не менее 8 символов, буквы и цифры.", passwordSame:"Новый пароль должен отличаться от старого.", claimNotFound:"Бронь не найдена или не принадлежит вам.", claimNotConfirmed:"По этой брони нельзя подать обращение: её статус изменился.", claimNotStarted:"Занятие ещё не началось.", claimExpired:"Срок подачи обращения истёк (24 часа после окончания занятия).", claimExists:"По этой брони обращение уже отправлено.", claimAlreadyReviewed:"Это обращение уже рассмотрено.", claimBookingChanged:"Статус брони изменился, подтвердить обращение нельзя.", claimBadDecision:"Неизвестное решение.", claimPendingBlocksAttendance:"По этой брони есть обращение о неявке тренера. Сначала рассмотрите его.", replacementNotConfirmed:"Для замены обращение должно быть подтверждено.", replacementUsed:"Право на замену по этому обращению уже использовано."
+    goToLogin:"Перейти ко входу", requestNewLink:"Запросить новую ссылку", resetChecking:"Проверяем ссылку…", trainingSpace:"ТВОЁ ПРОСТРАНСТВО ТРЕНИРОВОК", twofaExpired:"Время ввода кода истекло. Войдите заново.", twofaFormat:"Код состоит из 6 цифр.", twofaLocked:"Слишком много попыток. Подождите 5 минут и войдите заново.", twofaNotEnrolled:"Для этого аккаунта не подключена двухфакторная защита.", twofaInvalid:"Неверный код. Попробуйте ещё раз.", resetEmailFormat:"Введите корректный email.", resetRateLimited:"Слишком много запросов. Попробуйте позже.", resetInvalid:"Ссылка недействительна. Запросите новую.", resetExpired:"Срок действия ссылки истёк. Запросите новую.", resetUsed:"Эта ссылка уже использована. При необходимости запросите новую.", passwordWeak:"Пароль должен содержать не менее 8 символов, буквы и цифры.", passwordSame:"Новый пароль должен отличаться от старого.", claimNotFound:"Бронь не найдена или не принадлежит вам.", claimNotConfirmed:"По этой брони нельзя подать обращение: её статус изменился.", claimNotStarted:"Занятие ещё не началось.", claimExpired:"Срок подачи обращения истёк (24 часа после окончания занятия).", claimExists:"По этой брони обращение уже отправлено.", claimAlreadyReviewed:"Это обращение уже рассмотрено.", claimBookingChanged:"Статус брони изменился, подтвердить обращение нельзя.", claimBadDecision:"Неизвестное решение.", claimPendingBlocksAttendance:"По этой брони есть обращение о неявке тренера. Сначала рассмотрите его.", replacementNotConfirmed:"Для замены обращение должно быть подтверждено.", replacementUsed:"Право на замену по этому обращению уже использовано.",
+    membershipEyebrow:"АБОНЕМЕНТ", membershipTitle:"Мой абонемент", membershipUntil:"Действует до {date}", membershipStateActive:"Активен", membershipStateFrozen:"Заморожен", membershipStateExpired:"Истёк", membershipStateNone:"Нет активного абонемента",
+    membershipExpiredText:"Срок абонемента истёк ({date}).", membershipNoneText:"Нет активного абонемента. Для записи нужен действующий абонемент.",
+    freezeBtn:"Заморозить", freezeStart:"Начало заморозки", freezeEnd:"Конец заморозки (включительно)", freezeConfirmBtn:"Подтвердить заморозку", freezeCancelBtn:"Отмена", freezeDone:"Абонемент заморожен. Новая дата окончания: {date}", freezeNeedDates:"Выберите обе даты.",
+    freezeDays:"{n} дн.", freezePreview:"Период заморозки: {from} – {to} ({days}).\nНовая дата окончания абонемента: {expiry}\nЗаморозить?",
+    freezeCurrent:"Заморозка идёт: {from} – {to}", freezeUpcoming:"Запланирована заморозка: {from} – {to}", freezeConflictsTitle:"Сначала отмените эти брони:",
+    statusFrozen:"Абонемент заморожен", frozenReason:"В эту дату абонемент заморожен."
   },
   en: {
-    language:"Language", logout:"Log out", heroEyebrow:"PERSONAL TRAINING · BOOKING", heroTitle:"Your training.<br><span>Your time.</span>",
+    language:"Language", logout:"Log out", profile:"Profile", profileLabel:"MEMBER PROFILE", membership:"Membership", membershipEnd:"End date", daysLeft:"Days left", visitsLeft:"Visits remaining", searchTrainer:"Search trainer", trainerSearchPlaceholder:"Trainer name", noSearchResults:"No results found", activeMembership:"Active", expiredMembership:"Expired", frozenMembership:"Frozen", noMembership:"No active membership", heroEyebrow:"PERSONAL TRAINING · BOOKING", heroTitle:"Your training.<br><span>Your time.</span>",
     heroCopy:"Choose an available session, book it, and manage your training in one place.", point1:"01 / Choose a time", point2:"02 / Confirm your booking", point3:"03 / Attend your session",
     welcomeBack:"WELCOME BACK", loginTitle:"Sign in", username:"Username", password:"Password", usernamePlaceholder:"Enter username", passwordPlaceholder:"Enter password",
     login:"Sign in", forgotPassword:"Forgot password?", accountRecovery:"ACCOUNT RECOVERY", forgotTitle:"Reset password", forgotCopy:"Enter the email linked to your account. We will send a password reset link.", sendResetLink:"Send reset link", newPasswordTitle:"New password", newPasswordCopy:"Create a new password for your account.", newPassword:"New password", confirmPassword:"Confirm password", savePassword:"Save password", myProgress:"MY PROGRESS", weeklyProgress:"Weekly progress", onlyAvailableToMe:"Only show sessions available to me", statusFree:"Available", statusOccupied:"Occupied", statusUnavailable:"Unavailable", findNearest:"Find nearest session", nearestFound:"Nearest available option", noNearest:"No suitable sessions were found.", confirmNearest:"Confirm booking for this time?", passwordMismatch:"Passwords do not match.", resetLinkSent:"If this email is registered, a reset link has been sent.", demoNote:"Demo accounts and passwords are listed in README after running demo_seed.sql.",
@@ -61,13 +73,65 @@ const translations = {
     chooseReplacement:"Choose a replacement session", replacementMode:"Choosing a replacement for booking {id}. Pick an available session.", replacementCancelMode:"Cancel replacement choice", bookReplacement:"Choose as replacement →", replacementDone:"Replacement: booking {id}", replacementConfirm:"Book this session as the replacement?",
     claimsTab:"Requests", claimsHeading:"Trainer-absence requests", claimsHint:"Confirm the absence and the client gets one replacement.", claimConfirmBtn:"Confirm absence", claimRejectBtn:"Reject", claimsEmpty:"There are no requests yet.", loadingClaims:"Loading requests…",
     claimAwaiting:"Awaiting decision", claimStatusConfirmed:"Absence confirmed", claimStatusRejected:"Rejected", claimReplacementUsed:"Replacement chosen", claimReplacementWaiting:"No replacement chosen yet", claimConfirmAsk:"Confirm the trainer's absence?", claimRejectAsk:"Reject this request?", claimClient:"Client", claimSubmitted:"Sent", claimPendingNote:"Attendance cannot be marked until the request is reviewed.",
-    goToLogin:"Go to sign in", requestNewLink:"Request a new link", resetChecking:"Checking the link…", trainingSpace:"YOUR TRAINING SPACE", twofaExpired:"The verification step expired. Sign in again.", twofaFormat:"Enter a six-digit code.", twofaLocked:"Too many attempts. Wait five minutes and sign in again.", twofaNotEnrolled:"Two-factor authentication is not set up for this account.", twofaInvalid:"Incorrect code. Try again.", resetEmailFormat:"Enter a valid e-mail address.", resetRateLimited:"Too many requests. Try again later.", resetInvalid:"The link is not valid. Request a new one.", resetExpired:"The link has expired. Request a new one.", resetUsed:"This link has already been used. Request a new one if needed.", passwordWeak:"The password must have at least 8 characters, including letters and digits.", passwordSame:"The new password must differ from the old one.", claimNotFound:"Booking not found or it does not belong to you.", claimNotConfirmed:"A request cannot be made for this booking: its status has changed.", claimNotStarted:"The session has not started yet.", claimExpired:"The time to file a request has passed (24 hours after the session ended).", claimExists:"A request for this booking has already been sent.", claimAlreadyReviewed:"This request has already been reviewed.", claimBookingChanged:"The booking status has changed, the request cannot be confirmed.", claimBadDecision:"Unknown decision.", claimPendingBlocksAttendance:"This booking has a trainer-absence request. Review it first.", replacementNotConfirmed:"The request must be confirmed before choosing a replacement.", replacementUsed:"The replacement for this request has already been used."
+    goToLogin:"Go to sign in", requestNewLink:"Request a new link", resetChecking:"Checking the link…", trainingSpace:"YOUR TRAINING SPACE", twofaExpired:"The verification step expired. Sign in again.", twofaFormat:"Enter a six-digit code.", twofaLocked:"Too many attempts. Wait five minutes and sign in again.", twofaNotEnrolled:"Two-factor authentication is not set up for this account.", twofaInvalid:"Incorrect code. Try again.", resetEmailFormat:"Enter a valid e-mail address.", resetRateLimited:"Too many requests. Try again later.", resetInvalid:"The link is not valid. Request a new one.", resetExpired:"The link has expired. Request a new one.", resetUsed:"This link has already been used. Request a new one if needed.", passwordWeak:"The password must have at least 8 characters, including letters and digits.", passwordSame:"The new password must differ from the old one.", claimNotFound:"Booking not found or it does not belong to you.", claimNotConfirmed:"A request cannot be made for this booking: its status has changed.", claimNotStarted:"The session has not started yet.", claimExpired:"The time to file a request has passed (24 hours after the session ended).", claimExists:"A request for this booking has already been sent.", claimAlreadyReviewed:"This request has already been reviewed.", claimBookingChanged:"The booking status has changed, the request cannot be confirmed.", claimBadDecision:"Unknown decision.", claimPendingBlocksAttendance:"This booking has a trainer-absence request. Review it first.", replacementNotConfirmed:"The request must be confirmed before choosing a replacement.", replacementUsed:"The replacement for this request has already been used.",
+    membershipEyebrow:"MEMBERSHIP", membershipTitle:"My membership", membershipUntil:"Valid until {date}", membershipStateActive:"Active", membershipStateFrozen:"Frozen", membershipStateExpired:"Expired", membershipStateNone:"No active membership",
+    membershipExpiredText:"The membership expired on {date}.", membershipNoneText:"No active membership. A valid membership is required to book.",
+    freezeBtn:"Freeze", freezeStart:"Freeze starts", freezeEnd:"Freeze ends (inclusive)", freezeConfirmBtn:"Confirm freeze", freezeCancelBtn:"Cancel", freezeDone:"Membership frozen. New end date: {date}", freezeNeedDates:"Choose both dates.",
+    freezeDays:"{n} days", freezePreview:"Freeze period: {from} – {to} ({days}).\nNew membership end date: {expiry}\nFreeze it?",
+    freezeCurrent:"Freeze in progress: {from} – {to}", freezeUpcoming:"Freeze scheduled: {from} – {to}", freezeConflictsTitle:"Cancel these bookings first:",
+    statusFrozen:"Membership frozen", frozenReason:"The membership is frozen on this date."
   }
 };
+const registrationCopy = {
+  kk: ["Тіркелу", "7 күндік тегін сынақ абонементі.", "Аты-жөні", "Жалғастыру", "Акаунт ашу",
+    "Логин 3–50 таңбадан (латын әріптері, сандар, нүкте, сызықша немесе астын сызу), құпиясөз кемінде 10 таңбадан тұруы керек.",
+    "Google Authenticator қолданбасында кілтті қолмен енгізіп, уақытқа негізделген түрін таңдаңыз.",
+    "Қолданбадағы код", "Деректерді тексеріңіз. Құпиясөз 72 байттан аспауы керек.",
+    "Код дұрыс емес. Қолданбадағы жаңа кодты енгізіңіз.", "Баптау мерзімі аяқталды. Қайта жалғастырыңыз.",
+    "Бұл логин бос емес.", "Сынақ мерзімінің соңғы күні", "Ұзарту үшін қабылдау бөліміне хабарласыңыз.", "Тіркелу сәтсіз аяқталды."],
+  ru: ["Зарегистрироваться", "7 дней бесплатного пробного абонемента.", "Имя и фамилия", "Продолжить", "Создать аккаунт",
+    "Логин — 3–50 символов: латинские буквы, цифры, точка, дефис или подчёркивание. Пароль — от 10 символов.",
+    "В Google Authenticator добавьте ключ вручную и выберите тип «По времени».",
+    "Код из приложения", "Проверьте поля. Пароль должен занимать не более 72 байт.",
+    "Код неверный. Введите новый код из приложения.", "Время настройки истекло. Нажмите «Продолжить» ещё раз.",
+    "Этот логин уже занят.", "Последний день пробного абонемента", "За продлением обратитесь на ресепшен.", "Не удалось завершить регистрацию."],
+  en: ["Create an account", "Free 7-day trial membership.", "Full name", "Continue", "Create account",
+    "Use 3–50 letters (A–Z), numbers, periods, hyphens or underscores for your username, and at least 10 characters for your password.",
+    "In Google Authenticator, enter the setup key manually and select Time based.",
+    "Code from the app", "Check your details. The password must be at most 72 bytes.",
+    "Incorrect code. Enter a fresh code from the app.", "Setup expired. Select Continue to start again.",
+    "This username is already taken.", "Last day of your trial", "Contact reception to renew.", "Could not complete registration."]
+};
+const registrationKeys = ["registerTitle", "registerTrial", "registerName", "registerContinue", "registerConfirm",
+  "registerInputHelp", "registerKeyHelp", "registerCode", "registerInput", "registerInvalidCode",
+  "registerExpired", "registerUsername", "trialExpiry", "trialRenew", "registerFailure"];
+for (const [language, copy] of Object.entries(registrationCopy)) {
+  registrationKeys.forEach((key, index) => { translations[language][key] = copy[index]; });
+}
+Object.assign(translations.kk, {
+  registerEmail: "Электрондық пошта",
+  registerEmailHelp: "Құпиясөзді қалпына келтіру сілтемесі осы мекенжайға жіберіледі.",
+  registerEmailInvalid: "Дұрыс электрондық пошта мекенжайын енгізіңіз.",
+  registerEmailTaken: "Бұл электрондық пошта тіркелген."
+});
+Object.assign(translations.ru, {
+  registerEmail: "Электронная почта",
+  registerEmailHelp: "На эту почту придёт ссылка для сброса пароля.",
+  registerEmailInvalid: "Введите корректный адрес электронной почты.",
+  registerEmailTaken: "Эта почта уже привязана к аккаунту."
+});
+Object.assign(translations.en, {
+  registerEmail: "Email",
+  registerEmailHelp: "We will send password reset links to this address.",
+  registerEmailInvalid: "Enter a valid email address.",
+  registerEmailTaken: "This email is already linked to an account."
+});
+let trialExpiry = null;
 let lang = localStorage.getItem("gym-language") || "ru";
 if (!translations[lang]) lang = "ru";
 let currentUser = null;
 let activeTab = "available";
+let membership = null;    // answer of GET /api/membership (status, expiry, freeze)
 let replacement = null;   // {claimId, bookingId} while the client chooses a replacement session
 const t = (key) => translations[lang][key] || translations.ru[key] || key;
 
@@ -104,7 +168,7 @@ function setMsg(el, key, fallback = "", isError = false) {
   if (el.classList.contains("form-message")) el.classList.toggle("error-text", isError);
 }
 function refreshActiveMessages() {
-  ["login-error", "twofa-error", "forgot-message", "reset-message", "notice"].forEach(id => {
+  ["login-error", "twofa-error", "forgot-message", "reset-message", "register-message", "notice"].forEach(id => {
     const el = $(id);
     if (el && !el.classList.contains("hidden") && el.dataset.msgKey) {
       el.textContent = t(el.dataset.msgKey);
@@ -133,12 +197,15 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  if ($("trainer-search")) $("trainer-search").placeholder = t("trainerSearchPlaceholder");
   refreshActiveMessages();
+  renderProfileSummary();
+  renderTrialExpiry();
   if (currentUser) {
     $("welcome-title").textContent = currentUser.role === "Reception" ? t("receptionTitle") : t("memberTitle");
     $("welcome-copy").textContent = currentUser.role === "Reception" ? t("receptionCopy") : t("memberCopy");
     $("bookings-heading").textContent = currentUser.role === "Reception" ? t("allBookings") : t("myBookings");
-    if (currentUser.role === "Member") loadProgress();
+    if (currentUser.role === "Member") { loadProgress(); renderMembership(); }
     renderReplaceBanner();
     if (activeTab === "available") loadSessions(); else if (activeTab === "claims") loadClaims(); else loadBookings();
   }
@@ -159,6 +226,7 @@ async function api(url, options = {}) {
   if (!response.ok) {
     const error = new Error(data.error || "Request failed.");
     error.code = data.code;
+    error.data = data;
     throw error;
   }
   return data;
@@ -209,12 +277,57 @@ function dateTime(value) {
 function time(value) {
   return new Intl.DateTimeFormat(locale(), { timeZone:"Asia/Almaty", hour:"2-digit", minute:"2-digit" }).format(new Date(value));
 }
+function initials(value) { return String(value || "ME").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase() || "ME"; }
+let profileSummary = null;
+function renderProfileSummary() {
+  if (!profileSummary) return;
+  const { state, expiry, daysLeft, visitsRemaining, freeze } = profileSummary;
+  const labels = { active: "membershipStateActive", frozen: "membershipStateFrozen", expired: "membershipStateExpired", inactive: "membershipStateNone" };
+  $("membership-status").textContent = t(labels[state]);
+  $("profile-membership-expiry").textContent = expiry ? dateOnly(expiry) : "—";
+  $("membership-days").textContent = daysLeft ?? "—";
+  $("membership-visits").textContent = visitsRemaining ?? "—";
+  const note = $("membership-freeze");
+  const showFreeze = freeze && (state === "active" || state === "frozen");
+  note.classList.toggle("hidden", !showFreeze);
+  note.textContent = showFreeze
+    ? fill(t(freeze.phase === "current" ? "freezeCurrent" : "freezeUpcoming"), { from: dateOnly(freeze.startDate), to: dateOnly(freeze.endDate) })
+    : "";
+}
+
+async function openProfile() {
+  const user = currentUser;
+  if (user?.role !== "Member") return;
+  const panel = $("profile-panel");
+  panel.classList.remove("hidden");
+  $("profile-name").textContent = "…";
+  $("profile-email").textContent = "—";
+  try {
+    const [{ profile }, summary] = await Promise.all([api("/api/profile"), api("/api/membership/summary")]);
+    if (user !== currentUser || panel.classList.contains("hidden")) return;
+    $("profile-name").textContent = profile.full_name || user.memberId;
+    $("profile-email").textContent = profile.email || "—";
+    const initialsText = initials(profile.full_name || user.memberId);
+    $("profile-initials").textContent = initialsText;
+    $("profile-avatar").textContent = initialsText;
+    profileSummary = summary;
+    renderProfileSummary();
+  } catch (err) {
+    if (user === currentUser) $("profile-name").textContent = err.message;
+  }
+}
+function closeProfile() {
+  $("profile-panel").classList.add("hidden");
+  profileSummary = null;
+}
 function showApp(user) {
   currentUser = user;
-  ["login-view","forgot-view","reset-view","twofa-view"].forEach(id => $(id).classList.add("hidden"));
+  loadTrialExpiry(user);
+  ["login-view","forgot-view","reset-view","twofa-view","register-view"].forEach(id => $(id).classList.add("hidden"));
   $("app-view").classList.remove("hidden");
   $("user-area").classList.remove("hidden");
-  $("user-label").textContent = user.role === "Reception" ? "Reception" : `Member · ${user.memberId}`;
+  $("profile-open").classList.toggle("hidden", user.role !== "Member");
+  $("profile-avatar").textContent = user.role === "Reception" ? "RC" : initials(user.memberId);
   $("welcome-title").textContent = user.role === "Reception" ? t("receptionTitle") : t("memberTitle");
   $("welcome-copy").textContent = user.role === "Reception" ? t("receptionCopy") : t("memberCopy");
   $("bookings-heading").textContent = user.role === "Reception" ? t("allBookings") : t("myBookings");
@@ -222,8 +335,8 @@ function showApp(user) {
   document.querySelector('[data-tab="claims"]').classList.toggle("hidden", user.role !== "Reception");
   replacement = null;
   applyLanguage();
-  if (user.role === "Reception") { $("progress-panel").classList.add("hidden"); switchTab("bookings"); refreshClaimsBadge(); }
-  else { $("progress-panel").classList.remove("hidden"); loadProgress(); switchTab("available"); }
+  if (user.role === "Reception") { $("progress-panel").classList.add("hidden"); $("membership-panel").classList.add("hidden"); switchTab("bookings"); refreshClaimsBadge(); }
+  else { $("progress-panel").classList.remove("hidden"); $("membership-panel").classList.remove("hidden"); loadProgress(); loadMembership(); switchTab("available"); }
 }
 function showTwoFactor() {
   ["login-view","forgot-view","reset-view"].forEach(id => $(id).classList.add("hidden"));
@@ -233,14 +346,18 @@ function showTwoFactor() {
   $("twofa-form").elements.code.focus();
 }
 function showLogin() {
+  closeProfile();
   currentUser = null;
   replacement = null;
+  membership = null;
+  closeFreezeForm();
   $("notice").classList.add("hidden");
   $("login-error").textContent = "";
   $("app-view").classList.add("hidden");
   $("forgot-view").classList.add("hidden");
   $("reset-view").classList.add("hidden");
   $("twofa-view").classList.add("hidden");
+  $("register-view").classList.add("hidden");
   $("user-area").classList.add("hidden");
   $("login-view").classList.remove("hidden");
 }
@@ -249,13 +366,16 @@ async function loadSessions() {
   list.innerHTML = `<div class="empty">${t("loadingSessions")}</div>`;
   try {
     const { sessions } = await api("/api/sessions");
-    if (!sessions.length) { list.innerHTML = `<div class="empty">${t("noSessions")}</div>`; return; }
-    list.innerHTML = sessions.map(s => {
+    const query = ($("trainer-search")?.value || "").trim().toLocaleLowerCase();
+    const filtered = sessions.filter(s => !query || String(s.trainer || "").toLocaleLowerCase().includes(query));
+    if (!filtered.length) { list.innerHTML = `<div class="empty">${query ? t("noSearchResults") : t("noSessions")}</div>`; return; }
+    list.innerHTML = filtered.map(s => {
       const status = s.slot_status || (s.is_booked ? "occupied" : "free");
       const occupied = status === "occupied";
       const unavailable = status === "unavailable";
+      const frozen = status === "frozen";
       if ($("only-available").checked && status !== "free") return "";
-      return `<article class="session-card ${occupied ? "occupied" : unavailable ? "unavailable" : ""}">
+      return `<article class="session-card ${occupied ? "occupied" : unavailable || frozen ? "unavailable" : ""}">
         <p class="trainer">${escapeHtml(s.trainer)}</p>
         <p class="specialty">${escapeHtml(s.specialization || "")}</p>
         <div class="session-time">${time(s.start_time)} – ${time(s.end_time)}</div>
@@ -264,6 +384,8 @@ async function loadSessions() {
         <div class="session-footer ${occupied ? "session-footer-occupied" : "session-footer-free"}">
           ${occupied
             ? `<button class="button button-booked" type="button" disabled aria-disabled="true">${t("statusOccupied")}</button><p class="slot-reason">${t("bookedReason")}</p><button class="button button-ghost nearest-button" type="button" data-nearest="${escapeHtml(s.session_id)}">${t("findNearest")}</button>`
+            : frozen
+              ? `<button class="button button-booked" type="button" disabled>${t("statusFrozen")}</button><p class="slot-reason">${t("frozenReason")}</p>`
             : unavailable
               ? `<button class="button button-booked" type="button" disabled>${t("statusUnavailable")}</button>`
               : `<button class="button button-primary" type="button" data-book="${escapeHtml(s.session_id)}">${replacement ? t("bookReplacement") : t("book")}</button>`}
@@ -275,6 +397,99 @@ async function loadSessions() {
     list.querySelectorAll("[data-nearest]").forEach(btn => btn.addEventListener("click", () => findNearest(btn.dataset.nearest, btn)));
   } catch (e) { list.innerHTML = `<div class="empty">${escapeHtml(e.message)}</div>`; }
 }
+
+// ---------- Membership and freeze (Ruslan) ----------
+const KK_MONTHS = ["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+function dateOnly(value) {                    // "YYYY-MM-DD" is a calendar date, no time zone shift
+  const [y, m, d] = String(value).split("-").map(Number);
+  if (lang === "kk") return `${d} ${KK_MONTHS[m - 1]} ${y} ж.`;
+  return new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+const fill = (text, values) => Object.entries(values).reduce((out, [k, v]) => out.split(`{${k}}`).join(v), text);
+function setFreezeMessage(text, bad = false) {
+  const out = $("freeze-message");
+  out.textContent = text || "";
+  out.classList.toggle("error-text", bad);
+}
+function showFreezeConflicts(conflicts) {
+  const list = $("freeze-conflicts");
+  list.replaceChildren();
+  (conflicts || []).forEach(c => {
+    const li = document.createElement("li");
+    li.textContent = `${c.booking_id} · ${dateTime(c.start_time)} – ${time(c.end_time)}`;
+    list.appendChild(li);
+  });
+  list.classList.toggle("hidden", !(conflicts && conflicts.length));
+}
+function closeFreezeForm() {
+  const form = $("freeze-form");
+  form.reset();
+  form.classList.add("hidden");
+  $("freeze-open").setAttribute("aria-expanded", "false");
+  showFreezeConflicts([]);
+  setFreezeMessage("");
+}
+async function loadMembership() {
+  if (!currentUser || currentUser.role !== "Member") return;
+  try { membership = await api("/api/membership"); renderMembership(); }
+  catch (e) { membership = null; $("membership-expiry").textContent = e.message; }
+}
+function renderMembership() {
+  if (!currentUser || currentUser.role !== "Member" || !membership) return;
+  const { membership: m, freeze } = membership;
+  const chip = $("membership-state");
+  const labels = { active: "membershipStateActive", frozen: "membershipStateFrozen", expired: "membershipStateExpired", inactive: "membershipStateNone" };
+  chip.textContent = t(labels[m.state]);
+  chip.className = "status " + ({ active: "Confirmed", frozen: "Pending", expired: "Cancelled", inactive: "Cancelled" }[m.state]);
+  $("membership-expiry").textContent = m.state === "inactive" ? t("membershipNoneText")
+    : m.state === "expired" ? fill(t("membershipExpiredText"), { date: dateOnly(m.expiry) })
+    : fill(t("membershipUntil"), { date: dateOnly(m.expiry) });
+  const info = $("membership-freeze-info");
+  if (freeze && (m.state === "active" || m.state === "frozen")) {
+    info.textContent = fill(t(freeze.phase === "current" ? "freezeCurrent" : "freezeUpcoming"), { from: dateOnly(freeze.startDate), to: dateOnly(freeze.endDate) });
+    info.classList.remove("hidden");
+  } else info.classList.add("hidden");
+  const canFreeze = m.state === "active" || m.state === "frozen";
+  $("freeze-open").classList.toggle("hidden", !canFreeze);
+  if (!canFreeze) closeFreezeForm();
+  for (const input of $("freeze-form").querySelectorAll("input[type=date]")) input.min = m.today;
+}
+$("freeze-open").addEventListener("click", () => {
+  const form = $("freeze-form");
+  const opening = form.classList.contains("hidden");
+  if (!opening) { closeFreezeForm(); return; }
+  form.classList.remove("hidden");
+  $("freeze-open").setAttribute("aria-expanded", "true");
+  form.elements.startDate.focus();
+});
+$("freeze-cancel").addEventListener("click", () => { closeFreezeForm(); $("freeze-open").focus(); });
+$("freeze-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const { startDate, endDate } = Object.fromEntries(new FormData(form));
+  const submit = form.querySelector("button[type=submit]");
+  showFreezeConflicts([]);
+  setFreezeMessage("");
+  if (!startDate || !endDate) { setFreezeMessage(t("freezeNeedDates"), true); return; }
+  submit.disabled = true;                      // a second click cannot send a second request
+  try {
+    const body = JSON.stringify({ startDate, endDate });
+    const { freeze } = await api("/api/membership/freeze/preview", { method: "POST", body });
+    const ask = fill(t("freezePreview"), { from: dateOnly(freeze.startDate), to: dateOnly(freeze.endDate), days: fill(t("freezeDays"), { n: freeze.days }), expiry: dateOnly(freeze.newExpiry) });
+    if (!confirm(ask)) { setFreezeMessage(""); return; }
+    const done = await api("/api/membership/freeze", { method: "POST", body });
+    closeFreezeForm();
+    const doneText = fill(t("freezeDone"), { date: dateOnly(done.freeze.newExpiry) });
+    setFreezeMessage(doneText);
+    showNotice(doneText);
+    await loadMembership();
+    if (activeTab === "available") loadSessions();
+  } catch (err) {
+    setFreezeMessage(err.message, true);
+    if (err.data && err.data.conflicts) { setFreezeMessage(t("freezeConflictsTitle"), true); showFreezeConflicts(err.data.conflicts); }
+    if (["FREEZE_EXISTS", "FREEZE_NOT_ACTIVE", "FREEZE_EXPIRED"].includes(err.code)) loadMembership();
+  } finally { submit.disabled = false; }
+});
 async function loadProgress() {
   if (!currentUser || currentUser.role !== "Member") return;
   try {
@@ -453,10 +668,84 @@ function switchTab(tab) {
   if (tab === "available") loadSessions(); else if (tab === "claims") loadClaims(); else loadBookings();
 }
 function showRecovery(view) {
-  ["login-view","forgot-view","reset-view","twofa-view","app-view"].forEach(id => $(id).classList.add("hidden"));
+  ["login-view","forgot-view","reset-view","twofa-view","register-view","app-view"].forEach(id => $(id).classList.add("hidden"));
   $(view).classList.remove("hidden");
   $("user-area").classList.add("hidden");
 }
+function renderTrialExpiry() {
+  const element = $("trial-expiry");
+  element.classList.toggle("hidden", !currentUser || !trialExpiry);
+  element.textContent = trialExpiry ? `${t("trialExpiry")}: ${onlyDate(trialExpiry)}. ${t("trialRenew")}` : "";
+}
+
+async function loadTrialExpiry(user) {
+  trialExpiry = null;
+  renderTrialExpiry();
+  if (user.role !== "Member") return;
+  try {
+    const result = await api("/api/membership/trial");
+    if (currentUser !== user) return;
+    trialExpiry = result.expiry;
+    renderTrialExpiry();
+  } catch {
+    // The registration summary is independent of the booking screens.
+  }
+}
+
+const registrationForm = $("register-form");
+function setRegistrationSetup(key = "") {
+  $("register-key").textContent = key;
+  $("register-setup").classList.toggle("hidden", !key);
+  registrationForm.elements.username.readOnly = !!key;
+  registrationForm.elements.code.required = !!key;
+  registrationForm.elements.code.value = "";
+  const caption = $("register-submit");
+  caption.dataset.i18n = key ? "registerConfirm" : "registerContinue";
+  caption.textContent = t(caption.dataset.i18n);
+}
+$("register-link").addEventListener("click", () => {
+  registrationForm.reset();
+  setRegistrationSetup();
+  setMsg($("register-message"), "");
+  showRecovery("register-view");
+  registrationForm.elements.fullName.focus();
+});
+$("register-back").addEventListener("click", () => {
+  registrationForm.reset();
+  setRegistrationSetup();
+  showLogin();
+});
+registrationForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = registrationForm.querySelector('[type="submit"]');
+  if (button.disabled) return;
+  const back = $("register-back");
+  const data = Object.fromEntries(new FormData(registrationForm));
+  const confirming = registrationForm.elements.code.required;
+  button.disabled = back.disabled = true;
+  setMsg($("register-message"), "");
+  try {
+    const result = await api(confirming ? "/api/register/confirm" : "/api/register/start", {
+      method: "POST", body: JSON.stringify(confirming ? data : { username: data.username })
+    });
+    if (confirming) {
+      registrationForm.reset();
+      setRegistrationSetup();
+      showApp(result.user);
+    } else {
+      setRegistrationSetup(result.key);
+      registrationForm.elements.code.focus();
+    }
+  } catch (err) {
+    const keys = { REG_INPUT: "registerInput", REG_CODE: "registerInvalidCode",
+      REG_EXPIRED: "registerExpired", REG_USERNAME: "registerUsername",
+      REG_EMAIL_INVALID: "registerEmailInvalid", REG_EMAIL_TAKEN: "registerEmailTaken" };
+    if (err.code === "REG_EXPIRED" || err.code === "REG_USERNAME") setRegistrationSetup();
+    setMsg($("register-message"), keys[err.code] || "registerFailure", "", true);
+  } finally {
+    button.disabled = back.disabled = false;
+  }
+});
 $("forgot-password-link").addEventListener("click", () => { showRecovery("forgot-view"); $("forgot-message").textContent = ""; });
 $("forgot-back").addEventListener("click", () => showLogin());
 $("forgot-form").addEventListener("submit", async e => {
@@ -547,7 +836,15 @@ $("back-to-login").addEventListener("click", async () => {
     $("twofa-error").textContent = err.message;
   }
 });
-$("logout-btn").addEventListener("click", async () => { try { await api("/api/logout", { method:"POST", body:"{}" }); } finally { showLogin(); } });
+$("logout-btn").addEventListener("click", async () => { try { await api("/api/logout", { method:"POST", body:"{}" }); } finally { closeProfile(); showLogin(); } });
+$("profile-open").addEventListener("click", openProfile); $("profile-close").addEventListener("click", closeProfile); $("profile-panel").addEventListener("click", e => { if(e.target === $("profile-panel")) closeProfile(); }); $("profile-logout").addEventListener("click", async () => { try { await api("/api/logout", {method:"POST",body:"{}"}); } finally { closeProfile(); showLogin(); } });
+let trainerSearchTimer;
+$("trainer-search").addEventListener("input", () => {
+  clearTimeout(trainerSearchTimer);
+  trainerSearchTimer = setTimeout(() => {
+    if (currentUser && activeTab === "available") loadSessions();
+  }, 200);
+});
 $("refresh-sessions").addEventListener("click", loadSessions);
 $("only-available").addEventListener("change", loadSessions);
 $("refresh-bookings").addEventListener("click", loadBookings);

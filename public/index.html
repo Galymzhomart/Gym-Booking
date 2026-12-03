@@ -17,7 +17,7 @@
           <option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option>
         </select>
         <div id="user-area" class="user-area hidden">
-          <span id="user-label" class="user-label"></span>
+          <button id="profile-open" class="profile-trigger button button-ghost" type="button"><span id="profile-avatar">ME</span><span data-i18n="profile">Профиль</span></button>
           <button id="logout-btn" class="button button-ghost" data-i18n="logout">Выйти</button>
         </div>
       </div>
@@ -37,8 +37,30 @@
         <label><span data-i18n="password">Пароль</span><input name="password" type="password" autocomplete="current-password" required data-i18n-placeholder="passwordPlaceholder" placeholder="Введите пароль"></label>
         <button class="button button-primary full" type="submit"><span data-i18n="login">Войти</span><span>→</span></button>
         <button id="forgot-password-link" class="text-link" type="button" data-i18n="forgotPassword">Забыли пароль?</button>
+        <button id="register-link" class="text-link" type="button" data-i18n="registerTitle">Зарегистрироваться</button>
         <p id="login-error" class="error-text" role="alert"></p>
         <p class="small-note" data-i18n="demoNote">Демо-аккаунты и пароли указаны в README после запуска demo_seed.sql.</p>
+      </form>
+    </section>
+
+    <section id="register-view" class="login-layout hidden">
+      <form id="register-form" class="panel login-card">
+        <h2 data-i18n="registerTitle">Зарегистрироваться</h2>
+        <p data-i18n="registerTrial">7 дней бесплатного пробного абонемента.</p>
+        <label><span data-i18n="registerName">Имя и фамилия</span><input name="fullName" autocomplete="name" maxlength="100" required></label>
+        <label><span data-i18n="username">Логин</span><input name="username" autocomplete="username" minlength="3" maxlength="50" required></label>
+        <label><span data-i18n="registerEmail">Электронная почта</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <p data-i18n="registerEmailHelp">На эту почту придёт ссылка для сброса пароля.</p>
+        <label><span data-i18n="password">Пароль</span><input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="72" required></label>
+        <p data-i18n="registerInputHelp"></p>
+        <div id="register-setup" class="hidden">
+          <p data-i18n="registerKeyHelp"></p>
+          <p><code id="register-key"></code></p>
+          <label><span data-i18n="registerCode">Код из приложения</span><input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
+        </div>
+        <button class="button button-primary full" type="submit"><span id="register-submit" data-i18n="registerContinue">Продолжить</span></button>
+        <p id="register-message" class="form-message" role="status"></p>
+        <button id="register-back" class="button button-ghost full" type="button" data-i18n="backToLogin">Вернуться ко входу</button>
       </form>
     </section>
 
@@ -84,19 +106,39 @@
         <div><p class="eyebrow" data-i18n="trainingSpace">YOUR TRAINING SPACE</p><h1 id="welcome-title">Бронирования</h1><p id="welcome-copy" class="subcopy">Управляй своими занятиями и следи за расписанием.</p></div>
         <div class="date-chip"><span class="live-dot"></span><span data-i18n="dbConnected">PostgreSQL connected</span></div>
       </div>
+      <p id="trial-expiry" class="subcopy hidden"></p>
       <nav class="tabs" aria-label="Sections">
         <button class="tab active" data-tab="available" data-i18n="availableSessions">Свободные занятия</button>
         <button class="tab" data-tab="bookings" data-i18n="bookings">Бронирования</button>
         <button class="tab hidden" data-tab="claims"><span data-i18n="claimsTab">Обращения</span><span id="claims-badge" class="badge hidden"></span></button>
       </nav>
       <div id="notice" class="notice hidden" role="status"></div>
+      <section id="membership-panel" class="membership-panel hidden" aria-labelledby="membership-title">
+        <div class="membership-top">
+          <div><p class="eyebrow" data-i18n="membershipEyebrow">АБОНЕМЕНТ</p><h2 id="membership-title" data-i18n="membershipTitle">Мой абонемент</h2></div>
+          <span id="membership-state" class="status"></span>
+        </div>
+        <p id="membership-expiry" class="membership-line"></p>
+        <p id="membership-freeze-info" class="membership-line membership-freeze-info hidden"></p>
+        <div class="membership-actions"><button id="freeze-open" class="button button-ghost hidden" type="button" aria-expanded="false" aria-controls="freeze-form" data-i18n="freezeBtn">Заморозить</button></div>
+        <form id="freeze-form" class="freeze-form hidden" novalidate>
+          <label><span data-i18n="freezeStart">Начало заморозки</span><input type="date" name="startDate" required></label>
+          <label><span data-i18n="freezeEnd">Конец заморозки (включительно)</span><input type="date" name="endDate" required></label>
+          <div class="freeze-buttons">
+            <button class="button button-primary" type="submit" data-i18n="freezeConfirmBtn">Подтвердить заморозку</button>
+            <button id="freeze-cancel" class="button button-ghost" type="button" data-i18n="freezeCancelBtn">Отмена</button>
+          </div>
+        </form>
+        <p id="freeze-message" class="form-message" role="status" aria-live="polite"></p>
+        <ul id="freeze-conflicts" class="freeze-conflicts hidden"></ul>
+      </section>
       <section id="progress-panel" class="progress-panel hidden">
         <div class="progress-top"><div><p class="eyebrow" data-i18n="myProgress">МОЙ ПРОГРЕСС</p><h2 data-i18n="weeklyProgress">Прогресс за неделю</h2></div><strong id="progress-label">0 из 4</strong></div>
         <div class="progress-track"><span id="progress-fill"></span></div>
       </section>
       <section id="available-panel">
         <div id="replace-banner" class="replace-banner hidden" role="status"><span id="replace-text"></span><button id="replace-cancel" class="button button-ghost" type="button" data-i18n="replacementCancelMode">Отменить выбор замены</button></div>
-        <div class="section-heading"><div><h2 data-i18n="chooseTraining">Выбери тренировку</h2><p data-i18n="futureSessions">Показываются будущие занятия активных тренеров.</p></div><div class="schedule-actions"><label class="filter-label"><input id="only-available" type="checkbox"> <span data-i18n="onlyAvailableToMe">Только доступные мне</span></label><button id="refresh-sessions" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div></div>
+        <div class="section-heading"><div><h2 data-i18n="chooseTraining">Выбери тренировку</h2><p data-i18n="futureSessions">Показываются будущие занятия активных тренеров.</p></div><div class="schedule-actions"><label class="trainer-search"><span data-i18n="searchTrainer">Поиск тренера</span><input id="trainer-search" type="search" placeholder="Имя тренера"></label><label class="filter-label"><input id="only-available" type="checkbox"> <span data-i18n="onlyAvailableToMe">Только доступные мне</span></label><button id="refresh-sessions" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div></div>
         <div id="sessions-list" class="cards-grid"></div>
       </section>
       <section id="bookings-panel" class="hidden">
@@ -107,6 +149,14 @@
         <div class="section-heading"><div><h2 data-i18n="claimsHeading">Обращения о неявке тренера</h2><p data-i18n="claimsHint">Подтвердите неявку, и клиент получит одну замену.</p></div><button id="refresh-claims" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div>
         <div id="claims-list" class="booking-list"></div>
       </section>
+    </section>
+    <section id="profile-panel" class="profile-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <div class="profile-card panel">
+        <div class="profile-head"><div><p class="eyebrow" data-i18n="profileLabel">ЛИЧНЫЙ КАБИНЕТ</p><h2 id="profile-title" data-i18n="profile">Профиль</h2></div><button id="profile-close" class="button button-ghost" type="button" aria-label="Close">×</button></div>
+        <div class="profile-person"><div id="profile-initials" class="profile-initials">ME</div><div><h3 id="profile-name">—</h3><p id="profile-email">—</p></div></div>
+        <div class="membership-card"><div class="membership-title"><h3 data-i18n="membership">Абонемент</h3><span id="membership-status" class="membership-badge">—</span></div><div class="membership-details"><div><span data-i18n="membershipEnd">Дата окончания</span><strong id="profile-membership-expiry">—</strong></div><div><span data-i18n="daysLeft">Осталось дней</span><strong id="membership-days">—</strong></div><div><span data-i18n="visitsLeft">Осталось посещений</span><strong id="membership-visits">—</strong></div></div><p id="membership-freeze" class="freeze-note hidden"></p></div>
+        <button id="profile-logout" class="button button-ghost full" type="button" data-i18n="logout">Выйти</button>
+      </div>
     </section>
     <footer>GYM BOOKING SYSTEM <span>·</span> PostgreSQL</footer>
   </main>
