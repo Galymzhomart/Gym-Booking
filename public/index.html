@@ -113,6 +113,25 @@
         <button class="tab hidden" data-tab="claims"><span data-i18n="claimsTab">Обращения</span><span id="claims-badge" class="badge hidden"></span></button>
       </nav>
       <div id="notice" class="notice hidden" role="status"></div>
+      <section id="membership-panel" class="membership-panel hidden" aria-labelledby="membership-title">
+        <div class="membership-top">
+          <div><p class="eyebrow" data-i18n="membershipEyebrow">АБОНЕМЕНТ</p><h2 id="membership-title" data-i18n="membershipTitle">Мой абонемент</h2></div>
+          <span id="membership-state" class="status"></span>
+        </div>
+        <p id="membership-expiry" class="membership-line"></p>
+        <p id="membership-freeze-info" class="membership-line membership-freeze-info hidden"></p>
+        <div class="membership-actions"><button id="freeze-open" class="button button-ghost hidden" type="button" aria-expanded="false" aria-controls="freeze-form" data-i18n="freezeBtn">Заморозить</button></div>
+        <form id="freeze-form" class="freeze-form hidden" novalidate>
+          <label><span data-i18n="freezeStart">Начало заморозки</span><input type="date" name="startDate" required></label>
+          <label><span data-i18n="freezeEnd">Конец заморозки (включительно)</span><input type="date" name="endDate" required></label>
+          <div class="freeze-buttons">
+            <button class="button button-primary" type="submit" data-i18n="freezeConfirmBtn">Подтвердить заморозку</button>
+            <button id="freeze-cancel" class="button button-ghost" type="button" data-i18n="freezeCancelBtn">Отмена</button>
+          </div>
+        </form>
+        <p id="freeze-message" class="form-message" role="status" aria-live="polite"></p>
+        <ul id="freeze-conflicts" class="freeze-conflicts hidden"></ul>
+      </section>
       <section id="progress-panel" class="progress-panel hidden">
         <div class="progress-top"><div><p class="eyebrow" data-i18n="myProgress">МОЙ ПРОГРЕСС</p><h2 data-i18n="weeklyProgress">Прогресс за неделю</h2></div><strong id="progress-label">0 из 4</strong></div>
         <div class="progress-track"><span id="progress-fill"></span></div>

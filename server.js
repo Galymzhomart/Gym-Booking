@@ -13,6 +13,8 @@ const { resetMessages } = require("./reset_messages");
 const { createMailer } = require("./mailer");
 const { claimRoutes } = require("./claim_routes");
 const { claimMessages } = require("./claim_messages");
+const { freezeRoutes } = require("./freeze_routes");
+const { freezeMessages } = require("./freeze_messages");
 
 const app = express();
 const isProduction = process.env.NODE_ENV === "production";
@@ -97,10 +99,12 @@ function message(req, key) {
     || twofaMessages[req.lang]?.[key]
     || resetMessages[req.lang]?.[key]
     || claimMessages[req.lang]?.[key]
+    || freezeMessages[req.lang]?.[key]
     || serverMessages.ru[key]
     || twofaMessages.ru[key]
     || resetMessages.ru[key]
     || claimMessages.ru[key]
+    || freezeMessages.ru[key]
     || key;
 }
 
@@ -130,6 +134,7 @@ function friendlyError(err, req) {
   else if (msg.includes("Member already has a booking that overlaps")) key = "overlap";
   else if (msg.includes("Membership must be active")) key = "membership";
   else if (msg.includes("Membership expires before")) key = "expiry";
+  else if (msg.includes("Membership is frozen")) key = "frozenOnDate";
   else if (msg.includes("Cannot book a session in the past")) key = "past";
   else if (msg.includes("Trainer is not active")) key = "trainer";
   else if (msg.includes("Cannot cancel")) key = "cancel";
@@ -207,6 +212,11 @@ app.get("/api/sessions", requireAuth, async (req, res) => {
              (m.membership_status = 'Active' AND m.membership_expiry >= (so.start_time AT TIME ZONE 'Asia/Almaty')::date) AS membership_valid,
              CASE WHEN so.is_booked THEN 'occupied'
                   WHEN NOT (m.membership_status = 'Active' AND m.membership_expiry >= (so.start_time AT TIME ZONE 'Asia/Almaty')::date) THEN 'unavailable'
+                  WHEN EXISTS (
+                        SELECT 1 FROM public.membership_freezes f
+                        WHERE f.member_id = $2
+                              AND (so.start_time AT TIME ZONE 'Asia/Almaty')::date BETWEEN f.start_date AND f.end_date
+                  ) THEN 'frozen'
                   WHEN EXISTS (
                         SELECT 1
                         FROM public.bookings b
@@ -345,6 +355,7 @@ app.post("/api/bookings/:id/attendance", requireRole("Reception"), async (req, r
 });
 
 app.use("/api", claimRoutes(pool, { message, requireRole, handleDbError }));
+app.use("/api", freezeRoutes(pool, { message, requireRole, handleDbError }));
 
 app.get("/api/health", async (_req, res) => {
   try {
