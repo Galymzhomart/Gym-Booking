@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const translations = {
   kk: {
-    language:"Тіл", logout:"Шығу", heroEyebrow:"ЖЕКЕ ЖАТТЫҒУЛАР · ЖАЗЫЛУ", heroTitle:"Сенің жаттығуың.<br><span>Сенің уақытың.</span>",
+    language:"Тіл", logout:"Шығу", profile:"Профиль", profileLabel:"ЖЕКЕ КАБИНЕТ", membership:"Абонемент", membershipEnd:"Аяқталу күні", daysLeft:"Қалған күн", visitsLeft:"Қалған жаттығулар", searchTrainer:"Жаттықтырушыны іздеу", trainerSearchPlaceholder:"Жаттықтырушы аты", noSearchResults:"Ештеңе табылмады", activeMembership:"Белсенді", expiredMembership:"Мерзімі аяқталған", frozenMembership:"Мұздатылған", noMembership:"Белсенді абонемент жоқ", heroEyebrow:"ЖЕКЕ ЖАТТЫҒУЛАР · ЖАЗЫЛУ", heroTitle:"Сенің жаттығуың.<br><span>Сенің уақытың.</span>",
     heroCopy:"Бос жаттығуды таңдап, жазылып, жаттығуларыңды бір жерден басқар.", point1:"01 / Уақытты таңда", point2:"02 / Жазылуды раста", point3:"03 / Жаттығуға кел",
     welcomeBack:"ҚАЙТА ҚОШ КЕЛДІҢІЗ", loginTitle:"Жүйеге кіру", username:"Логин", password:"Құпиясөз", usernamePlaceholder:"Логинді енгізіңіз", passwordPlaceholder:"Құпиясөзді енгізіңіз",
     login:"Кіру", forgotPassword:"Құпиясөзді ұмыттыңыз ба?", accountRecovery:"АККАУНТТЫ ҚАЛПЫНА КЕЛТІРУ", forgotTitle:"Құпиясөзді қалпына келтіру", forgotCopy:"Аккаунтыңызға тіркелген email мекенжайын енгізіңіз. Қалпына келтіру сілтемесін жібереміз.", sendResetLink:"Сілтемені жіберу", newPasswordTitle:"Жаңа құпиясөз", newPasswordCopy:"Аккаунтыңызға жаңа құпиясөз орнатыңыз.", newPassword:"Жаңа құпиясөз", confirmPassword:"Құпиясөзді қайталаңыз", savePassword:"Құпиясөзді сақтау", myProgress:"МЕНІҢ ПРОГРЕСІМ", weeklyProgress:"Апталық прогресс", onlyAvailableToMe:"Маған қолжетімділері ғана", statusFree:"Бос", statusOccupied:"Бос емес", statusUnavailable:"Қолжетімсіз", findNearest:"Ең жақын жаттығуды табу", nearestFound:"Ұсынылған ең жақын уақыт", noNearest:"Сәйкес келетін жаттығу табылмады.", confirmNearest:"Осы уақытқа жазылуды растайсыз ба?", passwordMismatch:"Құпиясөздер сәйкес келмейді.", resetLinkSent:"Егер бұл email тіркелген болса, қалпына келтіру сілтемесі жіберілді.", demoNote:"Демо тіркелгілер мен құпиясөздер demo_seed.sql орындалғаннан кейін README файлында көрсетілген.",
@@ -28,7 +28,7 @@ const translations = {
     statusFrozen:"Абонемент қатырылған", frozenReason:"Бұл күні абонемент қатырылған."
   },
   ru: {
-    language:"Язык", logout:"Выйти", heroEyebrow:"PERSONAL TRAINING · BOOKING", heroTitle:"Твоя тренировка.<br><span>Твоё время.</span>",
+    language:"Язык", logout:"Выйти", profile:"Профиль", profileLabel:"ЛИЧНЫЙ КАБИНЕТ", membership:"Абонемент", membershipEnd:"Дата окончания", daysLeft:"Осталось дней", visitsLeft:"Осталось посещений", searchTrainer:"Поиск тренера", trainerSearchPlaceholder:"Имя тренера", noSearchResults:"Ничего не найдено", activeMembership:"Активен", expiredMembership:"Истёк", frozenMembership:"Заморожен", noMembership:"Нет активного абонемента", heroEyebrow:"PERSONAL TRAINING · BOOKING", heroTitle:"Твоя тренировка.<br><span>Твоё время.</span>",
     heroCopy:"Выбирай свободное занятие, бронируй и управляй своими тренировками в одном месте.", point1:"01 / Выбери время", point2:"02 / Подтверди запись", point3:"03 / Приходи на тренировку",
     welcomeBack:"WELCOME BACK", loginTitle:"Войти в систему", username:"Логин", password:"Пароль", usernamePlaceholder:"Введите логин", passwordPlaceholder:"Введите пароль",
     login:"Войти", forgotPassword:"Забыли пароль?", accountRecovery:"ВОССТАНОВЛЕНИЕ АККАУНТА", forgotTitle:"Восстановление пароля", forgotCopy:"Укажите email, привязанный к аккаунту. Мы отправим ссылку для сброса пароля.", sendResetLink:"Отправить ссылку", newPasswordTitle:"Новый пароль", newPasswordCopy:"Создайте новый пароль для своего аккаунта.", newPassword:"Новый пароль", confirmPassword:"Повторите пароль", savePassword:"Сохранить пароль", myProgress:"МОЙ ПРОГРЕСС", weeklyProgress:"Прогресс за неделю", onlyAvailableToMe:"Только доступные мне", statusFree:"Свободно", statusOccupied:"Занято", statusUnavailable:"Недоступно", findNearest:"Найти ближайшее занятие", nearestFound:"Ближайшее подходящее время", noNearest:"Подходящих занятий не найдено.", confirmNearest:"Подтвердить бронирование на это время?", passwordMismatch:"Пароли не совпадают.", resetLinkSent:"Если этот email зарегистрирован, ссылка для сброса пароля отправлена.", demoNote:"Демо-аккаунты и пароли указаны в README после запуска demo_seed.sql.",
@@ -55,7 +55,7 @@ const translations = {
     statusFrozen:"Абонемент заморожен", frozenReason:"В эту дату абонемент заморожен."
   },
   en: {
-    language:"Language", logout:"Log out", heroEyebrow:"PERSONAL TRAINING · BOOKING", heroTitle:"Your training.<br><span>Your time.</span>",
+    language:"Language", logout:"Log out", profile:"Profile", profileLabel:"MEMBER PROFILE", membership:"Membership", membershipEnd:"End date", daysLeft:"Days left", visitsLeft:"Visits remaining", searchTrainer:"Search trainer", trainerSearchPlaceholder:"Trainer name", noSearchResults:"No results found", activeMembership:"Active", expiredMembership:"Expired", frozenMembership:"Frozen", noMembership:"No active membership", heroEyebrow:"PERSONAL TRAINING · BOOKING", heroTitle:"Your training.<br><span>Your time.</span>",
     heroCopy:"Choose an available session, book it, and manage your training in one place.", point1:"01 / Choose a time", point2:"02 / Confirm your booking", point3:"03 / Attend your session",
     welcomeBack:"WELCOME BACK", loginTitle:"Sign in", username:"Username", password:"Password", usernamePlaceholder:"Enter username", passwordPlaceholder:"Enter password",
     login:"Sign in", forgotPassword:"Forgot password?", accountRecovery:"ACCOUNT RECOVERY", forgotTitle:"Reset password", forgotCopy:"Enter the email linked to your account. We will send a password reset link.", sendResetLink:"Send reset link", newPasswordTitle:"New password", newPasswordCopy:"Create a new password for your account.", newPassword:"New password", confirmPassword:"Confirm password", savePassword:"Save password", myProgress:"MY PROGRESS", weeklyProgress:"Weekly progress", onlyAvailableToMe:"Only show sessions available to me", statusFree:"Available", statusOccupied:"Occupied", statusUnavailable:"Unavailable", findNearest:"Find nearest session", nearestFound:"Nearest available option", noNearest:"No suitable sessions were found.", confirmNearest:"Confirm booking for this time?", passwordMismatch:"Passwords do not match.", resetLinkSent:"If this email is registered, a reset link has been sent.", demoNote:"Demo accounts and passwords are listed in README after running demo_seed.sql.",
@@ -197,6 +197,7 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  if ($("trainer-search")) $("trainer-search").placeholder = t("trainerSearchPlaceholder");
   refreshActiveMessages();
   renderTrialExpiry();
   if (currentUser) {
@@ -275,6 +276,29 @@ function dateTime(value) {
 function time(value) {
   return new Intl.DateTimeFormat(locale(), { timeZone:"Asia/Almaty", hour:"2-digit", minute:"2-digit" }).format(new Date(value));
 }
+function initials(value) { return String(value || "ME").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase() || "ME"; }
+async function openProfile() {
+  const panel = $("profile-panel"); panel.classList.remove("hidden");
+  $("profile-name").textContent = "…"; $("profile-email").textContent = "—";
+  try {
+    const { profile } = await api("/api/profile");
+    $("profile-name").textContent = profile.full_name || currentUser?.memberId || "—";
+    $("profile-email").textContent = profile.email || "—";
+    const initialsText = initials(profile.full_name || currentUser?.memberId);
+    $("profile-initials").textContent = initialsText; $("profile-avatar").textContent = initialsText;
+    const status = profile.membership_status || "None";
+    const statusKey = status === "Active" ? "activeMembership" : status === "Suspended" ? "frozenMembership" : status === "Expired" ? "expiredMembership" : "noMembership";
+    $("membership-status").textContent = t(statusKey);
+    $("membership-expiry").textContent = profile.membership_expiry ? onlyDate(profile.membership_expiry) : "—";
+    const days = profile.membership_expiry ? Math.ceil((new Date(profile.membership_expiry + "T00:00:00") - new Date(new Date().toISOString().slice(0,10)+"T00:00:00"))/86400000) : null;
+    $("membership-days").textContent = status === "Active" && days !== null ? String(Math.max(0,days)) : "—";
+    $("membership-visits").textContent = profile.visits_remaining ?? "—";
+    const freeze = $("membership-freeze");
+    if (status === "Suspended" && profile.freeze_start && profile.freeze_end) { freeze.textContent = `${profile.freeze_start} — ${profile.freeze_end}`; freeze.classList.remove("hidden"); }
+    else { freeze.textContent = ""; freeze.classList.add("hidden"); }
+  } catch (err) { $("profile-name").textContent = err.message; }
+}
+function closeProfile() { $("profile-panel").classList.add("hidden"); }
 function showApp(user) {
   currentUser = user;
   loadTrialExpiry(user);
@@ -282,6 +306,7 @@ function showApp(user) {
   $("app-view").classList.remove("hidden");
   $("user-area").classList.remove("hidden");
   $("user-label").textContent = user.role === "Reception" ? "Reception" : `Member · ${user.memberId}`;
+  $("profile-avatar").textContent = user.role === "Reception" ? "RC" : initials(user.memberId);
   $("welcome-title").textContent = user.role === "Reception" ? t("receptionTitle") : t("memberTitle");
   $("welcome-copy").textContent = user.role === "Reception" ? t("receptionCopy") : t("memberCopy");
   $("bookings-heading").textContent = user.role === "Reception" ? t("allBookings") : t("myBookings");
@@ -319,8 +344,10 @@ async function loadSessions() {
   list.innerHTML = `<div class="empty">${t("loadingSessions")}</div>`;
   try {
     const { sessions } = await api("/api/sessions");
-    if (!sessions.length) { list.innerHTML = `<div class="empty">${t("noSessions")}</div>`; return; }
-    list.innerHTML = sessions.map(s => {
+    const query = ($("trainer-search")?.value || "").trim().toLocaleLowerCase();
+    const filtered = sessions.filter(s => !query || String(s.trainer || "").toLocaleLowerCase().includes(query));
+    if (!filtered.length) { list.innerHTML = `<div class="empty">${query ? t("noSearchResults") : t("noSessions")}</div>`; return; }
+    list.innerHTML = filtered.map(s => {
       const status = s.slot_status || (s.is_booked ? "occupied" : "free");
       const occupied = status === "occupied";
       const unavailable = status === "unavailable";
@@ -787,7 +814,9 @@ $("back-to-login").addEventListener("click", async () => {
     $("twofa-error").textContent = err.message;
   }
 });
-$("logout-btn").addEventListener("click", async () => { try { await api("/api/logout", { method:"POST", body:"{}" }); } finally { showLogin(); } });
+$("logout-btn").addEventListener("click", async () => { try { await api("/api/logout", { method:"POST", body:"{}" }); } finally { closeProfile(); showLogin(); } });
+$("profile-open").addEventListener("click", openProfile); $("profile-close").addEventListener("click", closeProfile); $("profile-panel").addEventListener("click", e => { if(e.target === $("profile-panel")) closeProfile(); }); $("profile-logout").addEventListener("click", async () => { try { await api("/api/logout", {method:"POST",body:"{}"}); } finally { closeProfile(); showLogin(); } });
+$("trainer-search").addEventListener("input", loadSessions);
 $("refresh-sessions").addEventListener("click", loadSessions);
 $("only-available").addEventListener("change", loadSessions);
 $("refresh-bookings").addEventListener("click", loadBookings);
