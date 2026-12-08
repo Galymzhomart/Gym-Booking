@@ -126,6 +126,42 @@ Object.assign(translations.en, {
   registerEmailInvalid: "Enter a valid email address.",
   registerEmailTaken: "This email is already linked to an account."
 });
+Object.assign(translations.kk, {
+  adminTitle: "Әкімшілік панелі", adminCopy: "Жаттықтырушылар мен жаттығуларды басқарыңыз.",
+  adminTrainersTab: "Жаттықтырушылар", adminSessionsTab: "Жаттығулар",
+  adminTrainersHeading: "Жаттықтырушылар", adminTrainersHint: "Жаттықтырушыларды қосыңыз, өзгертіңіз, белсенділігін басқарыңыз.",
+  adminSessionsHeading: "Жаттығулар", adminSessionsHint: "Уақыт Алматы бойынша. Жазылулары бар жаттығуды өзгертуге және жоюға болмайды.",
+  adminAdd: "Қосу", adminEdit: "Өзгерту", adminDelete: "Жою", adminSave: "Сақтау", adminCancel: "Бас тарту",
+  adminLoading: "Жүктелуде…", adminEmptyTrainers: "Жаттықтырушылар жоқ.", adminEmptySessions: "Жаттығулар жоқ.",
+  adminFullName: "Жаттықтырушы аты", adminSpecialization: "Мамандығы", adminActiveLabel: "Белсенді",
+  adminActive: "Белсенді", adminInactive: "Белсенді емес", adminSessionsCount: "Жаттығулар", adminUpcoming: "алдағы",
+  adminTrainer: "Жаттықтырушы", adminStart: "Басталуы", adminEnd: "Аяқталуы", adminLocation: "Зал",
+  adminDeleteAsk: "Жазбаны жою керек пе?", adminBookingsCount: "Жазылулар", adminLocked: "Жазылулары бар"
+});
+Object.assign(translations.ru, {
+  adminTitle: "Панель администратора", adminCopy: "Управляйте тренерами и занятиями.",
+  adminTrainersTab: "Тренеры", adminSessionsTab: "Занятия",
+  adminTrainersHeading: "Тренеры", adminTrainersHint: "Добавляйте, изменяйте и деактивируйте тренеров.",
+  adminSessionsHeading: "Занятия", adminSessionsHint: "Время указывается по Алматы. Занятие с записями изменить и удалить нельзя.",
+  adminAdd: "Добавить", adminEdit: "Изменить", adminDelete: "Удалить", adminSave: "Сохранить", adminCancel: "Отмена",
+  adminLoading: "Загрузка…", adminEmptyTrainers: "Тренеров пока нет.", adminEmptySessions: "Занятий пока нет.",
+  adminFullName: "Имя тренера", adminSpecialization: "Специализация", adminActiveLabel: "Активен",
+  adminActive: "Активен", adminInactive: "Неактивен", adminSessionsCount: "Занятий", adminUpcoming: "предстоящих",
+  adminTrainer: "Тренер", adminStart: "Начало", adminEnd: "Конец", adminLocation: "Зал",
+  adminDeleteAsk: "Удалить запись?", adminBookingsCount: "Записей", adminLocked: "Есть записи"
+});
+Object.assign(translations.en, {
+  adminTitle: "Admin panel", adminCopy: "Manage trainers and sessions.",
+  adminTrainersTab: "Trainers", adminSessionsTab: "Sessions",
+  adminTrainersHeading: "Trainers", adminTrainersHint: "Add, edit and deactivate trainers.",
+  adminSessionsHeading: "Sessions", adminSessionsHint: "Times are in Almaty time. A session with bookings cannot be changed or deleted.",
+  adminAdd: "Add", adminEdit: "Edit", adminDelete: "Delete", adminSave: "Save", adminCancel: "Cancel",
+  adminLoading: "Loading…", adminEmptyTrainers: "No trainers yet.", adminEmptySessions: "No sessions yet.",
+  adminFullName: "Trainer name", adminSpecialization: "Specialization", adminActiveLabel: "Active",
+  adminActive: "Active", adminInactive: "Inactive", adminSessionsCount: "Sessions", adminUpcoming: "upcoming",
+  adminTrainer: "Trainer", adminStart: "Start", adminEnd: "End", adminLocation: "Location",
+  adminDeleteAsk: "Delete this record?", adminBookingsCount: "Bookings", adminLocked: "Has bookings"
+});
 let trialExpiry = null;
 let lang = localStorage.getItem("gym-language") || "ru";
 if (!translations[lang]) lang = "ru";
@@ -202,12 +238,13 @@ function applyLanguage() {
   renderProfileSummary();
   renderTrialExpiry();
   if (currentUser) {
-    $("welcome-title").textContent = currentUser.role === "Reception" ? t("receptionTitle") : t("memberTitle");
-    $("welcome-copy").textContent = currentUser.role === "Reception" ? t("receptionCopy") : t("memberCopy");
+    $("welcome-title").textContent = welcomeText(currentUser.role, "Title");
+    $("welcome-copy").textContent = welcomeText(currentUser.role, "Copy");
     $("bookings-heading").textContent = currentUser.role === "Reception" ? t("allBookings") : t("myBookings");
     if (currentUser.role === "Member") { loadProgress(); renderMembership(); }
     renderReplaceBanner();
-    if (activeTab === "available") loadSessions(); else if (activeTab === "claims") loadClaims(); else loadBookings();
+    if (currentUser.role === "Admin") loadAdminActive();
+    else if (activeTab === "available") loadSessions(); else if (activeTab === "claims") loadClaims(); else loadBookings();
   }
 }
 $("language-select").addEventListener("change", e => {
@@ -327,15 +364,20 @@ function showApp(user) {
   $("app-view").classList.remove("hidden");
   $("user-area").classList.remove("hidden");
   $("profile-open").classList.toggle("hidden", user.role !== "Member");
-  $("profile-avatar").textContent = user.role === "Reception" ? "RC" : initials(user.memberId);
-  $("welcome-title").textContent = user.role === "Reception" ? t("receptionTitle") : t("memberTitle");
-  $("welcome-copy").textContent = user.role === "Reception" ? t("receptionCopy") : t("memberCopy");
+  $("profile-avatar").textContent = user.role === "Admin" ? "AD" : user.role === "Reception" ? "RC" : initials(user.memberId);
+  $("welcome-title").textContent = welcomeText(user.role, "Title");
+  $("welcome-copy").textContent = welcomeText(user.role, "Copy");
   $("bookings-heading").textContent = user.role === "Reception" ? t("allBookings") : t("myBookings");
-  document.querySelector('[data-tab="available"]').classList.toggle("hidden", user.role === "Reception");
+  document.querySelector('[data-tab="available"]').classList.toggle("hidden", user.role !== "Member");
+  document.querySelector('[data-tab="bookings"]').classList.toggle("hidden", user.role === "Admin");
   document.querySelector('[data-tab="claims"]').classList.toggle("hidden", user.role !== "Reception");
+  document.querySelector('[data-tab="admin-trainers"]').classList.toggle("hidden", user.role !== "Admin");
+  document.querySelector('[data-tab="admin-sessions"]').classList.toggle("hidden", user.role !== "Admin");
   replacement = null;
+  activeTab = user.role === "Admin" ? "admin-trainers" : "available";
   applyLanguage();
-  if (user.role === "Reception") { $("progress-panel").classList.add("hidden"); $("membership-panel").classList.add("hidden"); switchTab("bookings"); refreshClaimsBadge(); }
+  if (user.role === "Admin") { $("progress-panel").classList.add("hidden"); $("membership-panel").classList.add("hidden"); switchTab("admin-trainers"); }
+  else if (user.role === "Reception") { $("progress-panel").classList.add("hidden"); $("membership-panel").classList.add("hidden"); switchTab("bookings"); refreshClaimsBadge(); }
   else { $("progress-panel").classList.remove("hidden"); $("membership-panel").classList.remove("hidden"); loadProgress(); loadMembership(); switchTab("available"); }
 }
 function showTwoFactor() {
@@ -658,14 +700,151 @@ async function reviewClaim(claimId, decision) {
   } catch (e) { showNotice(e.message, true); }
   await loadClaims();
 }
+// ---------------------------------------------------------------------------------------------------------
+// Admin panel (Ruslan): CRUD of trainers and sessions. Only the role Admin sees these tabs; the server checks the role
+// again on every /api/admin/* route and the database checks it once more (app_admin_* functions).
+function welcomeText(role, part) {
+  const key = role === "Reception" ? "reception" : role === "Admin" ? "admin" : "member";
+  return t(key + part);
+}
+let adminTrainers = [];
+let adminTrainerEditId = null;
+let adminSessionEditId = null;
+function loadAdminActive() { if (activeTab === "admin-sessions") loadAdminSessions(); else loadAdminTrainers(); }
+
+async function loadAdminTrainers() {
+  const list = $("admin-trainers-list");
+  list.innerHTML = `<div class="empty">${t("adminLoading")}</div>`;
+  try {
+    const { trainers } = await api("/api/admin/trainers");
+    adminTrainers = trainers;
+    if (!trainers.length) { list.innerHTML = `<div class="empty">${t("adminEmptyTrainers")}</div>`; return; }
+    list.innerHTML = trainers.map(x => `
+      <article class="booking-card">
+        <div>
+          <div class="booking-title">${escapeHtml(x.fullName)} · ${escapeHtml(x.specialization)}</div>
+          <div class="booking-meta">${escapeHtml(x.trainerId)} · ${t("adminSessionsCount")}: ${x.sessionsTotal} (${t("adminUpcoming")}: ${x.sessionsUpcoming})</div>
+          <div class="booking-actions">
+            <button class="button button-ghost" type="button" data-trainer-edit="${escapeHtml(x.trainerId)}">${t("adminEdit")}</button>
+            <button class="button button-warn" type="button" data-trainer-delete="${escapeHtml(x.trainerId)}">${t("adminDelete")}</button>
+          </div>
+        </div>
+        <div class="status-stack"><span class="status ${x.isActive ? "Confirmed" : "Cancelled"}">${t(x.isActive ? "adminActive" : "adminInactive")}</span></div>
+      </article>`).join("");
+    list.querySelectorAll("[data-trainer-edit]").forEach(b => b.addEventListener("click", () => openTrainerForm(b.dataset.trainerEdit)));
+    list.querySelectorAll("[data-trainer-delete]").forEach(b => b.addEventListener("click", () => deleteTrainer(b.dataset.trainerDelete)));
+  } catch (e) { list.innerHTML = `<div class="empty">${escapeHtml(e.message)}</div>`; }
+}
+function openTrainerForm(id) {
+  const form = $("admin-trainer-form");
+  const x = id ? adminTrainers.find(v => v.trainerId === id) : null;
+  adminTrainerEditId = x ? x.trainerId : null;
+  form.reset();
+  form.fullName.value = x ? x.fullName : "";
+  form.specialization.value = x ? x.specialization : "";
+  form.isActive.checked = x ? x.isActive : true;
+  form.classList.remove("hidden");
+  form.fullName.focus();
+}
+async function saveTrainer(e) {
+  e.preventDefault();
+  const f = e.target;
+  const body = JSON.stringify({ fullName: f.fullName.value, specialization: f.specialization.value, isActive: f.isActive.checked });
+  try {
+    const r = adminTrainerEditId
+      ? await api(`/api/admin/trainers/${encodeURIComponent(adminTrainerEditId)}`, { method: "PUT", body })
+      : await api("/api/admin/trainers", { method: "POST", body });
+    showNotice(r.message);
+    f.classList.add("hidden"); adminTrainerEditId = null;
+    await loadAdminTrainers();
+  } catch (err) { showNotice(err.message, true); }
+}
+async function deleteTrainer(id) {
+  if (!confirm(t("adminDeleteAsk"))) return;
+  try { const r = await api(`/api/admin/trainers/${encodeURIComponent(id)}`, { method: "DELETE" }); showNotice(r.message); }
+  catch (err) { showNotice(err.message, true); }
+  await loadAdminTrainers();
+}
+
+async function loadAdminSessions() {
+  const list = $("admin-sessions-list");
+  list.innerHTML = `<div class="empty">${t("adminLoading")}</div>`;
+  try {
+    if (!adminTrainers.length) adminTrainers = (await api("/api/admin/trainers")).trainers;
+    const { sessions } = await api("/api/admin/sessions");
+    if (!sessions.length) { list.innerHTML = `<div class="empty">${t("adminEmptySessions")}</div>`; return; }
+    list.innerHTML = sessions.map(s => {
+      const locked = s.bookingsActive > 0;
+      return `
+      <article class="booking-card">
+        <div>
+          <div class="booking-title">${escapeHtml(s.trainerName)} · ${escapeHtml(s.location)}</div>
+          <div class="booking-meta">${escapeHtml(s.sessionId)} · ${dateTime(s.startTime)} – ${time(s.endTime)} · ${t("adminBookingsCount")}: ${s.bookingsActive}</div>
+          <div class="booking-actions">
+            <button class="button button-ghost" type="button" data-session-edit="${escapeHtml(s.sessionId)}" ${locked ? "disabled" : ""}>${t("adminEdit")}</button>
+            <button class="button button-warn" type="button" data-session-delete="${escapeHtml(s.sessionId)}" ${s.bookingsTotal > 0 ? "disabled" : ""}>${t("adminDelete")}</button>
+          </div>
+        </div>
+        <div class="status-stack">${locked ? `<span class="status Pending">${t("adminLocked")}</span>` : ""}</div>
+      </article>`;
+    }).join("");
+    const byId = Object.fromEntries(sessions.map(s => [s.sessionId, s]));
+    list.querySelectorAll("[data-session-edit]").forEach(b => b.addEventListener("click", () => openSessionForm(byId[b.dataset.sessionEdit])));
+    list.querySelectorAll("[data-session-delete]").forEach(b => b.addEventListener("click", () => deleteSession(b.dataset.sessionDelete)));
+  } catch (e) { list.innerHTML = `<div class="empty">${escapeHtml(e.message)}</div>`; }
+}
+async function openSessionForm(s) {
+  const form = $("admin-session-form");
+  if (!adminTrainers.length) { try { adminTrainers = (await api("/api/admin/trainers")).trainers; } catch (_) {} }
+  adminSessionEditId = s ? s.sessionId : null;
+  form.reset();
+  form.trainerId.innerHTML = adminTrainers
+    .filter(x => x.isActive || (s && x.trainerId === s.trainerId))
+    .map(x => `<option value="${escapeHtml(x.trainerId)}">${escapeHtml(x.fullName)} (${escapeHtml(x.specialization)})</option>`).join("");
+  if (s) { form.trainerId.value = s.trainerId; form.location.value = s.location; form.start.value = s.startLocal; form.end.value = s.endLocal; }
+  form.classList.remove("hidden");
+  form.location.focus();
+}
+async function saveSession(e) {
+  e.preventDefault();
+  const f = e.target;
+  const body = JSON.stringify({ trainerId: f.trainerId.value, location: f.location.value, start: f.start.value, end: f.end.value });
+  try {
+    const r = adminSessionEditId
+      ? await api(`/api/admin/sessions/${encodeURIComponent(adminSessionEditId)}`, { method: "PUT", body })
+      : await api("/api/admin/sessions", { method: "POST", body });
+    showNotice(r.message);
+    f.classList.add("hidden"); adminSessionEditId = null;
+    await loadAdminSessions();
+  } catch (err) { showNotice(err.message, true); }
+}
+async function deleteSession(id) {
+  if (!confirm(t("adminDeleteAsk"))) return;
+  try { const r = await api(`/api/admin/sessions/${encodeURIComponent(id)}`, { method: "DELETE" }); showNotice(r.message); }
+  catch (err) { showNotice(err.message, true); }
+  await loadAdminSessions();
+}
+$("admin-trainer-add").addEventListener("click", () => openTrainerForm(null));
+$("admin-trainer-cancel").addEventListener("click", () => $("admin-trainer-form").classList.add("hidden"));
+$("admin-trainer-form").addEventListener("submit", saveTrainer);
+$("refresh-admin-trainers").addEventListener("click", loadAdminTrainers);
+$("admin-session-add").addEventListener("click", () => openSessionForm(null));
+$("admin-session-cancel").addEventListener("click", () => $("admin-session-form").classList.add("hidden"));
+$("admin-session-form").addEventListener("submit", saveSession);
+$("refresh-admin-sessions").addEventListener("click", loadAdminSessions);
+// ---------------------------------------------------------------------------------------------------------
 function switchTab(tab) {
   activeTab = tab;
   $("available-panel").classList.toggle("hidden", tab !== "available");
   $("bookings-panel").classList.toggle("hidden", tab !== "bookings");
   $("claims-panel").classList.toggle("hidden", tab !== "claims");
+  $("admin-trainers-panel").classList.toggle("hidden", tab !== "admin-trainers");
+  $("admin-sessions-panel").classList.toggle("hidden", tab !== "admin-sessions");
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   renderReplaceBanner();
-  if (tab === "available") loadSessions(); else if (tab === "claims") loadClaims(); else loadBookings();
+  if (tab === "available") loadSessions(); else if (tab === "claims") loadClaims();
+  else if (tab === "admin-trainers" || tab === "admin-sessions") loadAdminActive();
+  else loadBookings();
 }
 function showRecovery(view) {
   ["login-view","forgot-view","reset-view","twofa-view","register-view","app-view"].forEach(id => $(id).classList.add("hidden"));

@@ -16,6 +16,8 @@ const { membershipSummaryRoutes } = require("./membership_summary_routes");
 const { claimMessages } = require("./claim_messages");
 const { freezeRoutes } = require("./freeze_routes");
 const { freezeMessages } = require("./freeze_messages");
+const { adminRoutes } = require("./admin_routes");
+const { adminMessages } = require("./admin_messages");
 
 const app = express();
 const isProduction = process.env.NODE_ENV === "production";
@@ -101,11 +103,13 @@ function message(req, key) {
     || resetMessages[req.lang]?.[key]
     || claimMessages[req.lang]?.[key]
     || freezeMessages[req.lang]?.[key]
+    || adminMessages[req.lang]?.[key]
     || serverMessages.ru[key]
     || twofaMessages.ru[key]
     || resetMessages.ru[key]
     || claimMessages.ru[key]
     || freezeMessages.ru[key]
+    || adminMessages.ru[key]
     || key;
 }
 
@@ -285,7 +289,7 @@ app.get("/api/progress", requireRole("Member"), async (req, res) => {
   }
 });
 
-app.get("/api/bookings", requireAuth, async (req, res) => {
+app.get("/api/bookings", requireRole("Member", "Reception"), async (req, res) => {
   try {
     const params = [req.lang];
     let where = "";
@@ -371,6 +375,7 @@ app.post("/api/bookings/:id/attendance", requireRole("Reception"), async (req, r
 app.use("/api", membershipSummaryRoutes(pool, { requireRole, handleDbError }));
 app.use("/api", claimRoutes(pool, { message, requireRole, handleDbError }));
 app.use("/api", freezeRoutes(pool, { message, requireRole, handleDbError }));
+app.use("/api", adminRoutes(pool, { message, requireRole, handleDbError }));
 
 app.get("/api/health", async (_req, res) => {
   try {

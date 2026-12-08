@@ -111,6 +111,8 @@
         <button class="tab active" data-tab="available" data-i18n="availableSessions">Свободные занятия</button>
         <button class="tab" data-tab="bookings" data-i18n="bookings">Бронирования</button>
         <button class="tab hidden" data-tab="claims"><span data-i18n="claimsTab">Обращения</span><span id="claims-badge" class="badge hidden"></span></button>
+        <button class="tab hidden" data-tab="admin-trainers" data-i18n="adminTrainersTab">Тренеры</button>
+        <button class="tab hidden" data-tab="admin-sessions" data-i18n="adminSessionsTab">Занятия</button>
       </nav>
       <div id="notice" class="notice hidden" role="status"></div>
       <section id="membership-panel" class="membership-panel hidden" aria-labelledby="membership-title">
@@ -148,6 +150,33 @@
       <section id="claims-panel" class="hidden">
         <div class="section-heading"><div><h2 data-i18n="claimsHeading">Обращения о неявке тренера</h2><p data-i18n="claimsHint">Подтвердите неявку, и клиент получит одну замену.</p></div><button id="refresh-claims" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div>
         <div id="claims-list" class="booking-list"></div>
+      </section>
+      <section id="admin-trainers-panel" class="hidden">
+        <div class="section-heading"><div><h2 data-i18n="adminTrainersHeading">Тренеры</h2><p data-i18n="adminTrainersHint">Добавляйте, изменяйте и деактивируйте тренеров.</p></div><div class="schedule-actions"><button id="admin-trainer-add" class="button button-primary" type="button" data-i18n="adminAdd">Добавить</button><button id="refresh-admin-trainers" class="button button-ghost" type="button" data-i18n="refresh">Обновить ↻</button></div></div>
+        <form id="admin-trainer-form" class="freeze-form admin-form hidden" novalidate>
+          <label><span data-i18n="adminFullName">Имя тренера</span><input type="text" name="fullName" maxlength="100" required></label>
+          <label><span data-i18n="adminSpecialization">Специализация</span><input type="text" name="specialization" maxlength="100" required></label>
+          <label class="admin-check"><input type="checkbox" name="isActive" checked> <span data-i18n="adminActiveLabel">Активен</span></label>
+          <div class="freeze-buttons">
+            <button class="button button-primary" type="submit" data-i18n="adminSave">Сохранить</button>
+            <button id="admin-trainer-cancel" class="button button-ghost" type="button" data-i18n="adminCancel">Отмена</button>
+          </div>
+        </form>
+        <div id="admin-trainers-list" class="booking-list"></div>
+      </section>
+      <section id="admin-sessions-panel" class="hidden">
+        <div class="section-heading"><div><h2 data-i18n="adminSessionsHeading">Занятия</h2><p data-i18n="adminSessionsHint">Время указывается по Алматы. Занятие с записями изменить и удалить нельзя.</p></div><div class="schedule-actions"><button id="admin-session-add" class="button button-primary" type="button" data-i18n="adminAdd">Добавить</button><button id="refresh-admin-sessions" class="button button-ghost" type="button" data-i18n="refresh">Обновить ↻</button></div></div>
+        <form id="admin-session-form" class="freeze-form admin-form hidden" novalidate>
+          <label><span data-i18n="adminTrainer">Тренер</span><select name="trainerId" required></select></label>
+          <label><span data-i18n="adminLocation">Зал</span><input type="text" name="location" maxlength="100" required></label>
+          <label><span data-i18n="adminStart">Начало</span><input type="datetime-local" name="start" required></label>
+          <label><span data-i18n="adminEnd">Конец</span><input type="datetime-local" name="end" required></label>
+          <div class="freeze-buttons">
+            <button class="button button-primary" type="submit" data-i18n="adminSave">Сохранить</button>
+            <button id="admin-session-cancel" class="button button-ghost" type="button" data-i18n="adminCancel">Отмена</button>
+          </div>
+        </form>
+        <div id="admin-sessions-list" class="booking-list"></div>
       </section>
     </section>
     <section id="profile-panel" class="profile-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profile-title">
