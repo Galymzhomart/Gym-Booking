@@ -151,3 +151,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,.tab:focus-visible,inp
 @media(max-width:600px){.profile-card{padding:20px 16px}.profile-person h3{font-size:17px}.membership-details{gap:12px}.trainer-search{width:100%;justify-content:space-between}.trainer-search input{flex:1;min-width:0}.profile-trigger{padding:8px 9px;font-size:11px}}
 .profile-overlay.hidden{display:none!important}
 
+
+/* Admin panel (Ruslan) */
+.admin-form input[type=text],.admin-form input[type=datetime-local],.admin-form select{display:block;width:100%;margin-top:8px;border:1px solid #344157;background:#0d1525;color:#fff;border-radius:10px;padding:12px;font:inherit;color-scheme:dark}
+.admin-form input:focus-visible,.admin-form select:focus-visible{outline:2px solid #c6f36b;outline-offset:2px}
+.admin-form .admin-check{display:flex;align-items:center;gap:8px;align-self:end;padding-bottom:12px;cursor:pointer}
+.admin-form .freeze-buttons{grid-column:1/-1}
+.admin-form{margin-bottom:18px}
+.button:disabled{opacity:.45;cursor:not-allowed}

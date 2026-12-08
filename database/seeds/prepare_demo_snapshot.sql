@@ -5,6 +5,7 @@ UPDATE public.app_users AS u
 SET password_hash = crypt(demo.password, gen_salt('bf'))
 FROM (VALUES
     ('reception1', 'Reception#Demo1'),
+    ('admin1', 'Admin#Demo1'),
     ('ayan', 'Member#Demo1'),
     ('dana', 'Member#Demo2'),
     ('amina', 'Member#Demo3'),

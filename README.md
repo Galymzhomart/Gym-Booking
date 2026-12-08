@@ -10,7 +10,7 @@
 | Student ID | GitHub username | My contribution |
 |---|---|---|
 | 24B031704 | Galymzhomart | Requirements, client registration, seven-day trial and integration |
-| 24B031807 | zinatovruslan | Architecture, security and membership freeze |
+| 24B031807 | zinatovruslan | Architecture, security, membership freeze and admin panel |
 | 24B032094 | Shokxn | Database and remaining membership days and visits |
 | 24B031582 | abdissamet | Client profile, trainer search and localization |
 | 24B031046 | temirlan-islam | Integration QA, retesting and fixes |
@@ -24,7 +24,7 @@ Gym members register, enroll in authenticator-based 2FA, and book individual tra
 | 5+ functions | Implemented | Registration and trial, 2FA, booking and cancellation, password reset, membership freeze, remaining visits and days |
 | Multilingual interface | Implemented | Switch between Kazakh, Russian and English |
 | Search | Implemented | Filter sessions by trainer |
-| Admin panel | Implemented as a reception workspace | Record attendance and review trainer-absence claims |
+| Admin panel | Implemented | Role Admin: create, read, update, delete trainers and sessions ([details](docs/ADMIN_Ruslan.md)). Reception records attendance and reviews trainer-absence claims |
 
 ## Run the Week 14 build locally
 
@@ -37,6 +37,7 @@ Gym members register, enroll in authenticator-based 2FA, and book individual tra
    4. `07_membership_visits.sql`
    5. `permissions_membership_visits.sql`
    6. `08_week14_integration_fixes.sql`
+   7. `09_admin_panel.sql`, then `permissions_admin_panel.sql` and `database/seeds/demo_admin.sql`
 4. Copy `.env.example` to `.env`, enter local database settings and a unique session secret, and use `MAIL_MODE=outbox` for local password-reset testing. Keep `.env` private.
 5. Run `npm ci` and `npm start`, then open <http://localhost:3000>. If demo session dates have expired, review and run [prepare_demo_snapshot.sql](database/seeds/prepare_demo_snapshot.sql) on the local demo database.
 
