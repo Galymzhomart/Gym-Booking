@@ -140,7 +140,12 @@
       </section>
       <section id="available-panel">
         <div id="replace-banner" class="replace-banner hidden" role="status"><span id="replace-text"></span><button id="replace-cancel" class="button button-ghost" type="button" data-i18n="replacementCancelMode">Отменить выбор замены</button></div>
-        <div class="section-heading"><div><h2 data-i18n="chooseTraining">Выбери тренировку</h2><p data-i18n="futureSessions">Показываются будущие занятия активных тренеров.</p></div><div class="schedule-actions"><label class="trainer-search"><span data-i18n="searchTrainer">Поиск тренера</span><input id="trainer-search" type="search" placeholder="Имя тренера"></label><label class="filter-label"><input id="only-available" type="checkbox"> <span data-i18n="onlyAvailableToMe">Только доступные мне</span></label><button id="refresh-sessions" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div></div>
+        <div class="section-heading"><div><h2 data-i18n="chooseTraining">Выбери тренировку</h2><p data-i18n="futureSessions">Показываются будущие занятия активных тренеров.</p></div><div class="schedule-actions"><label class="trainer-search"><span data-i18n="searchTrainer">Поиск тренеров и занятий</span><input id="trainer-search" type="search" placeholder="Имя, специализация, зал или ID занятия"></label><label class="filter-label"><input id="only-available" type="checkbox"> <span data-i18n="onlyAvailableToMe">Только доступные мне</span></label><button id="refresh-sessions" class="button button-ghost" data-i18n="refresh">Обновить ↻</button></div></div>
+        <section id="trainer-results" class="hidden">
+          <h3 data-i18n="adminTrainersTab">Тренеры</h3>
+          <div id="trainer-results-list" class="cards-grid"></div>
+        </section>
+        <h3 id="session-results-title" class="hidden" data-i18n="adminSessionsTab">Занятия</h3>
         <div id="sessions-list" class="cards-grid"></div>
       </section>
       <section id="bookings-panel" class="hidden">

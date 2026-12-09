@@ -250,7 +250,16 @@ app.get("/api/sessions", requireAuth, async (req, res) => {
       WHERE so.start_time > now() AND so.trainer_active
       ORDER BY so.start_time
     `, [req.lang, req.session.user.memberId]);
-    res.json({ sessions: result.rows });
+    const trainers = req.session.user.role === "Member"
+      ? (await pool.query(`
+          SELECT trainer_id, full_name,
+                 public.tr('specialization', specialization, $1) AS specialization
+          FROM public.trainers
+          WHERE is_active
+          ORDER BY full_name, trainer_id
+        `, [req.lang])).rows
+      : [];
+    res.json({ sessions: result.rows, trainers });
   } catch (err) { handleDbError(res, err, 503); }
 });
 
